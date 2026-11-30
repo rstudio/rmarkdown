@@ -97,10 +97,3 @@ jobs:
         shell: Rscript {0}
 
       - uses: yihui/actions/check-r-package@HEAD
-
-      - name: Test coverage
-        if: success() && runner.os == 'Linux' && matrix.config.r == 'release' && matrix.config.pandoc == 'latest'
-        run: |
-          xfun::pkg_load2('covr')
-          covr::codecov()
-        shell: Rscript {0}
