@@ -13,6 +13,7 @@ on:
     paths-ignore:
       - 'pkgdown/**'
       - '.github/workflows/pkgdown.yaml'
+  workflow_dispatch:
 
 name: test-coverage.yaml
 
