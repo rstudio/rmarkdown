@@ -38,6 +38,10 @@ citations) as part of the conversion.}
 \item{wd}{Working directory in which code will be executed. If not
 supplied, defaults to the common base directory of \code{input}.}
 }
+\value{
+The Pandoc command line, returned invisibly as a character string
+  after a successful conversion.
+}
 \description{
 Convert documents to and from various formats using the pandoc utility.
 }
