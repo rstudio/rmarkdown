@@ -30,6 +30,33 @@ test_that("an example R Notebook document can be rendered and parsed", {
   expect_identical(parsed$rmd, read_utf8(path))
 })
 
+test_that("a notebook prints character vectors once", {
+  skip_if_not_pandoc()
+  skip_if_not_installed("xml2")
+
+  input <- file.path(withr::local_tempdir(), "notebook.Rmd")
+  writeLines(c(
+    "---",
+    "title: Notebook output",
+    "---",
+    "",
+    "```{r, echo=FALSE}",
+    "letters[1:3]",
+    "```",
+    "",
+    "```{r, echo=FALSE}",
+    "knitr::asis_output('<span id=\"asis-output\">as-is text</span>')",
+    "```"
+  ), input)
+
+  output <- render(input, output_format = html_notebook(), quiet = TRUE)
+  document <- xml2::read_html(output)
+  expect_identical(xml2::xml_text(xml2::xml_find_all(document, "//pre")),
+    '[1] "a" "b" "c"')
+  expect_identical(xml2::xml_text(xml2::xml_find_all(document, "//*[@id='asis-output']")),
+    "as-is text")
+})
+
 test_that("a custom output_source can be used on render", {
   # set up output_source hook
   png_path <- normalizePath(testthat::test_path("resources/tinyplot.png"), winslash = "/")

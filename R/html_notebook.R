@@ -400,10 +400,13 @@ html_notebook_text_hook <- function(input, output, ...) {
 }
 
 html_notebook_render_hook <- function(x, ...) {
-  output <- knitr::knit_print(x, ...)
-  if (inherits(x, "htmlwidget"))
+  if (inherits(x, "htmlwidget")) {
+    output <- knitr::knit_print(x, ...)
     return(notebook_render_html_widget(output))
-  output
+  }
+
+  # Preserve visibility so evaluate does not capture an invisibly returned value.
+  knitr::knit_print(x, ...)
 }
 
 prepare_evaluate_output <- function(output, ...) {
