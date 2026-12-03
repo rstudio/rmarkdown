@@ -22,6 +22,8 @@
 #' @param verbose \code{TRUE} to show the pandoc command line which was executed
 #' @param wd Working directory in which code will be executed. If not
 #'   supplied, defaults to the common base directory of \code{input}.
+#' @return The Pandoc command line, returned invisibly as a character string
+#'   after a successful conversion.
 #' @examples
 #' \dontrun{
 #' library(rmarkdown)
@@ -110,7 +112,7 @@ pandoc_convert <- function(input,
     stop_on_pandoc_warning(stderr)
     if (status != 0)
       stop2("pandoc document conversion failed with error ", status)
-    return(invisible(NULL))
+    return(invisible(command))
   }
 
   # run the conversion
@@ -120,7 +122,7 @@ pandoc_convert <- function(input,
   if (result != 0)
     stop2("pandoc document conversion failed with error ", result)
 
-  invisible(NULL)
+  invisible(command)
 }
 
 # Whether to abort on Pandoc warnings; opt-in via the

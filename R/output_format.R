@@ -328,9 +328,9 @@ knitr_options_pdf <- function(fig_width,
 #' @param convert_fun A function to convert the input file to the desired output
 #'   format in \code{\link{render}()}. If not provided,
 #'   \code{\link{pandoc_convert}()} will be used. If a custom function is
-#'   provided, its arguments and returned value should match the
-#'   \code{pandoc_convert()} function. Note that this function does not have to
-#'   use Pandoc but can also use other tools such as \pkg{commonmark}.
+#'   provided, it should accept the same arguments as \code{pandoc_convert()}.
+#'   \code{\link{render}()} ignores its return value. The function can use
+#'   other tools, such as \pkg{commonmark}.
 #' @return An list that can be passed as the \code{pandoc} argument of the
 #'   \code{\link{output_format}} function.
 #' @seealso \link{output_format}, \link{rmarkdown_format}
