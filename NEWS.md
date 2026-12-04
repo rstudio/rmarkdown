@@ -1,7 +1,5 @@
 # rmarkdown 2.33
 
-- Website navigation now gives the mobile toggle an accessible name and exposes dropdown links as navigation lists (thanks, @emleddin #1943).
-
 - `html_document_base(self_contained = FALSE)` no longer runs inline `data:` image sources through `URLdecode()` while making image paths relative, which was very slow for large base64 images (thanks, @mrcaseb #2649, @Don-Yin #2651).
 
 - `find_external_resources()` now discovers child documents specified in in-body chunk options, so rendering with `intermediates_dir` no longer fails to find them (thanks, @maelle #2393, @Don-Yin #2647).
@@ -23,6 +21,8 @@
 - `pdf_document(keep_md = TRUE)` saves the knitted Markdown even if LaTeX compilation fails (thanks, @M-Colley #2658, @dmurdoch #2446).
 
 - `powerpoint_presentation()` accepts `monofont` as an output format option for setting the code font (thanks, @apreshill #2081, @M-Colley #2659).
+
+- Website navigation now gives the mobile toggle an accessible name and exposes dropdown links as navigation lists (thanks, @emleddin #1943, @M-Colley #2663)).
 
 - Empty fenced Divs marked for LaTeX now produce empty environments without aborting Pandoc conversion (thanks, @cderv #2371, @M-Colley #2660).
 
