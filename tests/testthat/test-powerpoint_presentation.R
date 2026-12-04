@@ -33,8 +33,9 @@ test_that("PowerPoint format options set the code font", {
   ), input)
 
   output <- render(input, quiet = TRUE)
-  slide <- unz(output, "ppt/slides/slide1.xml", open = "r")
-  withr::defer(close(slide))
+  utils::unzip(output, "ppt/slides/slide1.xml", exdir = dirname(input),
+               junkpaths = TRUE)
+  slide <- file.path(dirname(input), "slide1.xml")
   expect_match(paste(readLines(slide, warn = FALSE), collapse = "\n"),
                'typeface="DM Mono"', fixed = TRUE)
 })
