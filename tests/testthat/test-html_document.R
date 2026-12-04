@@ -21,3 +21,21 @@ test_that("anchor_sections() adds correct component", {
   expect_equal(components$extra_dependencies[[1]]$name, "anchor-sections")
   expect_equal(components$args, c("--metadata", "rmd_anchor_depth=3"))
 })
+
+test_that("website navigation provides a named toggle and native lists", {
+  skip_if_not_installed("xml2")
+  navbar <- navbar_html(list(left = list(list(
+    text = "More", menu = list(list(text = "About", href = "about.html"))
+  ))))
+  on.exit(unlink(navbar), add = TRUE)
+  html <- xml2::read_html(navbar)
+
+  toggle <- xml2::xml_find_first(html, '//button[@data-target="#navbar"]')
+  expect_identical(xml2::xml_attr(toggle, "aria-label"), "Toggle navigation")
+  expect_identical(xml2::xml_attr(toggle, "aria-controls"), "navbar")
+  expect_identical(xml2::xml_attr(toggle, "aria-expanded"), "false")
+
+  links <- xml2::xml_find_first(html, '//ul[@class="dropdown-menu"]')
+  expect_true(is.na(xml2::xml_attr(links, "role")))
+  expect_identical(xml2::xml_attr(xml2::xml_find_first(links, "./li/a"), "href"), "about.html")
+})

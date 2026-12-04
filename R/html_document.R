@@ -854,7 +854,7 @@ navbar_links_tags <- function(links, depth = 0L) {
             `aria-expanded` = "false",
             link_text
           ),
-          tags$ul(class = "dropdown-menu", role = "menu", submenuLinks)
+          tags$ul(class = "dropdown-menu", submenuLinks)
         )
       } else if (!is.null(x$text) && grepl("^\\s*-{3,}\\s*$", x$text)) {
         # divider
