@@ -417,7 +417,12 @@ knit_params_ask <- function(file = NULL,
         # user selects "custom" because the value-producing input control is
         # not rendered until that point.
         uivalue <- input[[param$name]]
-        if (is.null(uivalue) || hasDefaultValue(uivalue)) {
+        if (is.null(uivalue) && !hasDefaultValue(uivalue) &&
+            identical(inputControlFn, shiny::selectInput) &&
+            isTRUE(arguments$multiple) && param$name %in% names(input)) {
+          # An initialized multiple select sends NULL when cleared.
+          values[param$name] <<- list(NULL)
+        } else if (is.null(uivalue) || hasDefaultValue(uivalue)) {
           values[[param$name]] <<- NULL
         } else {
           values[[param$name]] <<- params_value_from_ui(inputControlFn, param$value, uivalue)
