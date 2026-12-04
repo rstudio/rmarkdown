@@ -40,7 +40,7 @@ Div = function (div)
 
   -- if the first and last div blocks are paragraphs then we can
   -- bring the environment begin/end closer to the content
-  if div.content[1].t == "Para" and div.content[#div.content].t == "Para" then
+  if #div.content > 0 and div.content[1].t == "Para" and div.content[#div.content].t == "Para" then
     table.insert(div.content[1].content, 1, pandoc.RawInline('tex', beginEnv .. "\n"))
     table.insert(div.content[#div.content].content, pandoc.RawInline('tex', "\n" .. endEnv))
   else
