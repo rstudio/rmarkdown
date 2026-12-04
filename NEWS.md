@@ -1,7 +1,5 @@
 # rmarkdown 2.33
 
-- In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (#2611).
-
 - `html_document_base(self_contained = FALSE)` no longer runs inline `data:` image sources through `URLdecode()` while making image paths relative, which was very slow for large base64 images (thanks, @mrcaseb #2649, @Don-Yin #2651).
 
 - `find_external_resources()` now discovers child documents specified in in-body chunk options, so rendering with `intermediates_dir` no longer fails to find them (thanks, @maelle #2393, @Don-Yin #2647).
@@ -25,6 +23,10 @@
 - `powerpoint_presentation()` accepts `monofont` as an output format option for setting the code font (thanks, @apreshill #2081, @M-Colley #2659).
 
 - Empty fenced Divs marked for LaTeX now produce empty environments without aborting Pandoc conversion (thanks, @cderv #2371, @M-Colley #2660).
+
+- Clearing a multiple-selection parameter in the Knit with Parameters dialog now passes `NULL` to the document instead of restoring its YAML default (thanks, @gadenbuie #1674, @M-Colley #2661).
+
+- In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (thanks, @lodumont #2611, M-Colley #2662).
 
 # rmarkdown 2.32
 
