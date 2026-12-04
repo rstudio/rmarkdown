@@ -1,6 +1,6 @@
 # rmarkdown 2.33
 
-- `powerpoint_presentation()` accepts `monofont` as an output format option for setting the code font (#2081).
+- `powerpoint_presentation()` accepts `monofont` as an output format option for setting the code font (thanks, @apreshill #2081, @M-Colley #2659).
 
 - `html_document_base(self_contained = FALSE)` no longer runs inline `data:` image sources through `URLdecode()` while making image paths relative, which was very slow for large base64 images (thanks, @mrcaseb #2649, @Don-Yin #2651).
 
