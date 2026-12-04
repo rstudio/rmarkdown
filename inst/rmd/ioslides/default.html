@@ -102,6 +102,15 @@ slide:not(.current) .plotly.html-widget{
     span.smallcaps{font-variant: small-caps;}
     span.underline{text-decoration: underline;}
     div.column{display: inline-block; vertical-align: top; width: 50%;}
+    /* Keep images and their captions in the same column. */
+    .columns-2 .figure {
+      -webkit-column-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .columns-2 img + .caption {
+      -webkit-column-break-before: avoid;
+      break-before: avoid;
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     $if(quotes)$
