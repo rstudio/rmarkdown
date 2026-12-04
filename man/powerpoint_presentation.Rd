@@ -17,7 +17,8 @@ powerpoint_presentation(
   md_extensions = NULL,
   slide_level = NULL,
   reference_doc = "default",
-  pandoc_args = NULL
+  pandoc_args = NULL,
+  monofont = NULL
 )
 }
 \arguments{
@@ -68,6 +69,8 @@ This default can be overridden by specifying an explicit
 \item{reference_doc}{Path to a PowerPoint template.}
 
 \item{pandoc_args}{Additional command line options to pass to pandoc}
+
+\item{monofont}{Font name for code. Use \code{NULL} to let Pandoc choose the font.}
 }
 \value{
 R Markdown output format to pass to \code{\link[=render]{render()}}
