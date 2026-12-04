@@ -411,15 +411,30 @@ knit_params_ask <- function(file = NULL,
         }
       })
 
+      multipleSelectState <- list(initial = TRUE, sawValue = FALSE)
+
       shiny::observe({
         # A little reactive magic to keep in mind. If you're in one of the
         # "default/custom" selector scenarios, this will never fire until the
         # user selects "custom" because the value-producing input control is
         # not rendered until that point.
         uivalue <- input[[param$name]]
-        if (is.null(uivalue) && !hasDefaultValue(uivalue) &&
-            identical(inputControlFn, shiny::selectInput) &&
+        if (identical(inputControlFn, shiny::selectInput) &&
             isTRUE(arguments$multiple) && param$name %in% names(input)) {
+          if (multipleSelectState$initial) {
+            multipleSelectState$initial <<- FALSE
+            multipleSelectState$sawValue <<- !is.null(uivalue)
+          } else if (is.null(uivalue)) {
+            if (multipleSelectState$sawValue) {
+              multipleSelectState$cleared <<- TRUE
+            }
+          } else {
+            multipleSelectState$sawValue <<- TRUE
+            multipleSelectState$cleared <<- FALSE
+          }
+        }
+
+        if (isTRUE(multipleSelectState$cleared)) {
           # An initialized multiple select sends NULL when cleared.
           values[param$name] <<- list(NULL)
         } else if (is.null(uivalue) || hasDefaultValue(uivalue)) {

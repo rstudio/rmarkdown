@@ -59,8 +59,8 @@ test_that("clearing a multiple select overrides the YAML default", {
 
   input_lines <- c(
     "---", "params:",
-    "  cleared:", "    value: [a, b]", "    choices: [a, b]", "    multiple: true",
-    "  retained:", "    value: [a, b]", "    choices: [a, b]", "    multiple: true",
+    "  cleared:", "    value: [a, b]", "    choices: [a, b]", "    multiple: true", "    show_default: false",
+    "  retained:", "    value: [a, b]", "    choices: [a, b]", "    multiple: true", "    show_default: false",
     "---"
   )
   values <- NULL
