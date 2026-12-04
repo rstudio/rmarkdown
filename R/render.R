@@ -862,11 +862,10 @@ render <- function(input,
   intermediates <- c(intermediates, intermediates_fig)
 
   # Save the knitted Markdown before cleaning up intermediate files.
-  on.exit({
-    if (output_format$keep_md && !md_input) {
-      file.copy(input, file_with_ext(output_file, "md"), overwrite = TRUE)
-    }
-  }, add = TRUE, after = FALSE)
+  if (output_format$keep_md && !md_input) on.exit(
+    file.copy(input, file_with_ext(output_file, "md"), overwrite = TRUE),
+    add = TRUE, after = FALSE
+  )
 
   if (run_pandoc) {
 
