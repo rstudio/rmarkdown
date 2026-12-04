@@ -97,6 +97,26 @@ test_that("latex-divs.lua works with LaTeX (PDF)", {
   expect_snapshot_output(cat(res[lines]))
 })
 
+test_that("empty LaTeX divs produce matching environments", {
+  res <- .generate_md_and_convert(
+    "::: {.center latex=true}\n:::", "latex_document"
+  )
+  expect_identical(
+    grep("\\\\(begin|end)\\{center\\}", res, value = TRUE),
+    c("\\begin{center}", "\\end{center}")
+  )
+
+  res <- .generate_md_and_convert(
+    ":::: {.quote data-latex=''}\n::: {.center data-latex=''}\n:::\n\nOuter text.\n::::",
+    "latex_document"
+  )
+  expect_identical(
+    grep("\\\\(begin|end)\\{(quote|center)\\}", res, value = TRUE),
+    c("\\begin{quote}", "\\begin{center}", "\\end{center}", "\\end{quote}")
+  )
+  expect_true(any(grepl("Outer text.", res, fixed = TRUE)))
+})
+
 test_that("formats have the expected Lua filter", {
   expect_filters <- function(format_fun, expected_filters) {
     filters <- basename(format_fun$pandoc$lua_filters)
