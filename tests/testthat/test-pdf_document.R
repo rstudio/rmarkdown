@@ -73,6 +73,34 @@ test_that("render() to PDF works with intermediates_dir set (#2183)", {
   expect_false(file.exists(file.path(input_dir, "demo.tex")))
 })
 
+test_that("keep_md retains knitted Markdown when LaTeX fails", {
+  skip_if_not_latex()
+
+  input_dir <- withr::local_tempdir()
+  intermediates_dir <- withr::local_tempdir()
+  input <- file.path(input_dir, "demo.Rmd")
+  markdown <- file.path(input_dir, "retained.md")
+  render_pdf <- function() {
+    render(input, output_format = pdf_document(keep_md = TRUE),
+      output_file = "retained.pdf", intermediates_dir = intermediates_dir,
+      quiet = TRUE)
+  }
+
+  xfun::write_utf8("Successful Markdown.", input)
+  expect_true(file.exists(render_pdf()))
+  expect_true("Successful Markdown." %in% xfun::read_utf8(markdown))
+
+  failing_line <- "Failed Markdown. \\undefinedcommand"
+  xfun::write_utf8(failing_line, input)
+  expect_error(render_pdf(), "LaTeX failed to compile")
+  retained_markdown <- xfun::read_utf8(markdown)
+  expect_true(failing_line %in% retained_markdown)
+
+  xfun::write_utf8(c("```{r, error=FALSE}", "stop('Knit failed')", "```"), input)
+  expect_error(render_pdf(), "Knit failed")
+  expect_identical(xfun::read_utf8(markdown), retained_markdown)
+})
+
 test_that("keep_tex + intermediates_dir leaves the .tex next to the output (#2183)", {
   skip_if_not_latex()
 
