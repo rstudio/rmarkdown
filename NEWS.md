@@ -1,7 +1,5 @@
 # rmarkdown 2.33
 
-- Empty fenced Divs marked for LaTeX now produce empty environments without aborting Pandoc conversion (#2371).
-
 - `html_document_base(self_contained = FALSE)` no longer runs inline `data:` image sources through `URLdecode()` while making image paths relative, which was very slow for large base64 images (thanks, @mrcaseb #2649, @Don-Yin #2651).
 
 - `find_external_resources()` now discovers child documents specified in in-body chunk options, so rendering with `intermediates_dir` no longer fails to find them (thanks, @maelle #2393, @Don-Yin #2647).
@@ -19,6 +17,12 @@
 - Paged tables (`df_print: paged`) now display runs of spaces in cell values as-is instead of collapsing them to a single space, so a copied cell matches the data; long values still wrap as before (#2645).
 
 - `pandoc_convert()` now invisibly returns the Pandoc command after a successful conversion (thanks, @estedeahora #2549, @M-Colley #2656).
+
+- `pdf_document(keep_md = TRUE)` saves the knitted Markdown even if LaTeX compilation fails (thanks, @M-Colley #2658, @dmurdoch #2446).
+
+- `powerpoint_presentation()` accepts `monofont` as an output format option for setting the code font (thanks, @apreshill #2081, @M-Colley #2659).
+
+- Empty fenced Divs marked for LaTeX now produce empty environments without aborting Pandoc conversion (thanks, @cderv #2371, @M-Colley #2660).
 
 # rmarkdown 2.32
 

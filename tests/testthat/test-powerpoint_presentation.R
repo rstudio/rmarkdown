@@ -18,4 +18,24 @@ test_that("Incremental feature", {
   }
 })
 
+test_that("PowerPoint format options set the code font", {
+  input <- file.path(withr::local_tempdir(), "code-font.Rmd")
+  writeLines(c(
+    "---",
+    "output:",
+    "  powerpoint_presentation:",
+    "    monofont: DM Mono",
+    "---",
+    "",
+    "# Slide",
+    "",
+    "Inline code: `x + 1`"
+  ), input)
 
+  output <- render(input, quiet = TRUE)
+  utils::unzip(output, "ppt/slides/slide1.xml", exdir = dirname(input),
+               junkpaths = TRUE)
+  slide <- file.path(dirname(input), "slide1.xml")
+  expect_match(paste(readLines(slide, warn = FALSE), collapse = "\n"),
+               'typeface="DM Mono"', fixed = TRUE)
+})

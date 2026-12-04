@@ -6,6 +6,7 @@
 #' @inheritParams html_document
 #' @inheritParams beamer_presentation
 #' @param reference_doc Path to a PowerPoint template.
+#' @param monofont Font name for code. Use `NULL` to let Pandoc choose the font.
 #' @return R Markdown output format to pass to [render()]
 #' @md
 #' @export
@@ -21,7 +22,8 @@ powerpoint_presentation <- function(toc = FALSE,
                                     md_extensions = NULL,
                                     slide_level = NULL,
                                     reference_doc = "default",
-                                    pandoc_args = NULL) {
+                                    pandoc_args = NULL,
+                                    monofont = NULL) {
 
   # knitr options and hooks
   knitr <- knitr_options(opts_chunk = list(
@@ -53,6 +55,9 @@ powerpoint_presentation <- function(toc = FALSE,
   # slide level
   if (!is.null(slide_level))
     args <- c(args, '--slide-level', as.character(slide_level))
+
+  if (!is.null(monofont))
+    args <- c(args, pandoc_variable_arg("monofont", monofont))
 
   # TODO: syntax highlighting
 
