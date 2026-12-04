@@ -1,6 +1,6 @@
 # rmarkdown 2.33
 
-- Clearing a multiple-selection parameter in the Knit with Parameters dialog now passes `NULL` to the document instead of restoring its YAML default (thanks, @gadenbuie #1674).
+- Clearing a multiple-selection parameter in the Knit with Parameters dialog now passes `NULL` to the document instead of restoring its YAML default (thanks, @gadenbuie #1674, @M-Colley #2661).
 
 - `html_document_base(self_contained = FALSE)` no longer runs inline `data:` image sources through `URLdecode()` while making image paths relative, which was very slow for large base64 images (thanks, @mrcaseb #2649, @Don-Yin #2651).
 
