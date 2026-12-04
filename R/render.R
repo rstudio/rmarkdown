@@ -502,12 +502,6 @@ render <- function(input,
     stop2("The directory '", output_dir, "' does not exist.")
   }
 
-  keep_markdown <- function() {
-    if (output_format$keep_md && !md_input) {
-      file.copy(input, file_with_ext(output_file, "md"), overwrite = TRUE)
-    }
-  }
-
   # use output filename based files dir
   files_dir_slash <- file.path(output_dir, knitr_files_dir(basename(output_file)))
   files_dir <- pandoc_path_arg(files_dir_slash)
@@ -867,6 +861,13 @@ render <- function(input,
   }
   intermediates <- c(intermediates, intermediates_fig)
 
+  # Save the knitted Markdown before cleaning up intermediate files.
+  on.exit({
+    if (output_format$keep_md && !md_input) {
+      file.copy(input, file_with_ext(output_file, "md"), overwrite = TRUE)
+    }
+  }, add = TRUE, after = FALSE)
+
   if (run_pandoc) {
 
     # set env vars required during Pandoc processing
@@ -1026,16 +1027,10 @@ render <- function(input,
         # directory) so that LaTeX aux files (.aux, .log, ...) are written there
         # instead of the working directory (the input directory), which may be
         # read-only, e.g. in production/Shiny settings (#1975, #1615)
-        compile_pdf <- function() {
-          # Save Markdown before render() cleans up, without masking a LaTeX error.
-          on.exit(try(keep_markdown(), silent = TRUE))
-          xfun::in_dir(dirname(texfile), latexmk(
-            basename(texfile), output_format$pandoc$latex_engine,
-            '--biblatex' %in% output_format$pandoc$args
-          ))
-          on.exit(NULL)
-        }
-        compile_pdf()
+        xfun::in_dir(dirname(texfile), latexmk(
+          basename(texfile), output_format$pandoc$latex_engine,
+          '--biblatex' %in% output_format$pandoc$args
+        ))
         file.rename(file_with_ext(texfile, "pdf"), output_file)
         # clean up the tex file if necessary
         if (!output_format$pandoc$keep_tex) {
@@ -1085,9 +1080,6 @@ render <- function(input,
   }
 
   perf_timer_stop("render")
-
-  # write markdown output if requested
-  keep_markdown()
 
   if (run_pandoc) {
     # return the full path to the output file

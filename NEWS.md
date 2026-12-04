@@ -18,7 +18,7 @@
 
 - `pandoc_convert()` now invisibly returns the Pandoc command after a successful conversion (thanks, @estedeahora #2549, @M-Colley #2656).
 
-- `pdf_document(keep_md = TRUE)` saves the knitted Markdown even if LaTeX compilation fails (#2446).
+- `pdf_document(keep_md = TRUE)` saves the knitted Markdown even if LaTeX compilation fails (thanks, @M-Colley #2658, @dmurdoch #2446).
 
 # rmarkdown 2.32
 
