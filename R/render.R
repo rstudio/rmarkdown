@@ -903,6 +903,13 @@ render <- function(input,
                                      pandoc_include_args(in_header = pkg_file("rmd/h/shiny-header.html")))
     }
 
+    if (is_pandoc_to_html(output_format$pandoc)) {
+      output_format$pandoc$args <- c(
+        pandoc_html_yaml_header_args(input, front_matter, output_format$pandoc),
+        output_format$pandoc$args
+      )
+    }
+
     perf_timer_stop("pre-processor")
 
     need_bibtex <- grepl('[.](pdf|tex)$', output_file) &&
