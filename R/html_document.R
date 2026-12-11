@@ -143,6 +143,14 @@
 #'   output formatter [`html_document_base`]
 #' @return R Markdown output format to pass to [`render`]
 #'
+#' @section Data frame printing and caching:
+#'
+#' By default, a cached chunk reuses its previous output after `df_print`
+#' changes.
+#' To apply the current print method while reusing the computation, prepare
+#' the data frame in a cached chunk and print it in a separate chunk with
+#' `cache = FALSE`.
+#'
 #' @section Highlighting:
 #'
 #'  There are three highlighting engines available to HTML documents:
