@@ -41,22 +41,21 @@ must explicitly set all the options you want when you construct the object.
 If you pass a string, the output format will use the output parameters in
 the YAML header or \code{_output.yml}.}
 
-\item{output_file}{The name of the output file. If using \code{NULL} then the
-output filename will be based on filename for the input file. If a filename
-is provided, a path to the output file can also be provided. Note that the
-\code{output_dir} option allows for specifying the output file path as well,
-however, if also specifying the path, the directory must exist. If
+\item{output_file}{The name of the output file. If \code{NULL}, the name is
+based on the input filename. When \code{output_dir} is \code{NULL}, a relative
+path in \code{output_file} is resolved from the directory containing
+\code{input}, and the destination directory must already exist. If
 \code{output_file} is specified but does not have a file extension, an
 extension will be automatically added according to the output format. To
 avoid the automatic file extension, put the \code{output_file} value in
 \code{\link{I}()}, e.g., \code{I('my-output')}.}
 
 \item{output_dir}{The output directory for the rendered \code{output_file}.
-This allows for a choice of an alternate directory to which the output file
-should be written (the default output directory of that of the input file).
-If a path is provided with a filename in \code{output_file} the directory
-specified here will take precedence. Please note that any directory path
-provided will create any necessary directories if they do not exist.}
+A relative path is resolved from the working directory when \code{render()}
+is called. If supplied, \code{output_dir} replaces the directory component
+of \code{output_file}, and missing directories in \code{output_dir} are
+created. If both arguments are \code{NULL}, the output is written to the
+directory containing \code{input}.}
 
 \item{output_options}{List of output options that can override the options
 specified in metadata (e.g. could be used to force \code{self_contained} or
