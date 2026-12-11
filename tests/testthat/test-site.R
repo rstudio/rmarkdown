@@ -89,3 +89,23 @@ test_that("clean_site gives notices before removing", {
   expect_silent(clean_site(preview = FALSE, quiet = TRUE))
   expect_output(clean_site(preview = FALSE, quiet = FALSE), "Nothing")
 })
+
+test_that("render_site accepts _site.yaml", {
+  skip_if_not_pandoc()
+  site_dir <- local_create_site("index.Rmd")
+  xfun::write_utf8(c("name: yaml-site", "output_dir: rendered-yaml"),
+                   file.path(site_dir, "_site.yaml"))
+
+  expect_identical(site_config(site_dir)$name, "yaml-site")
+  expect_type(site_generator(site_dir), "list")
+  render_site(site_dir, quiet = TRUE)
+  expect_true(file.exists(file.path(site_dir, "rendered-yaml", "index.html")))
+  expect_false(file.exists(file.path(site_dir, "rendered-yaml", "_site.yaml")))
+})
+
+test_that("_site.yml takes precedence over _site.yaml", {
+  site_dir <- local_create_site(c("_site.yml", "index.Rmd"))
+  config <- site_config(site_dir)
+  xfun::write_utf8("name: ignored-alternate", file.path(site_dir, "_site.yaml"))
+  expect_identical(site_config(site_dir), config)
+})

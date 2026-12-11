@@ -7,7 +7,7 @@
 #' requirements for a directory to be rendered as a website:
 #' \enumerate{
 #'   \item{It must contain either an "index.Rmd" or "index.md" file.}
-#'   \item{It must contain a site configuration file ("_site.yml").}
+#'   \item{It must contain a site configuration file ("_site.yml" or "_site.yaml").}
 #' }
 #'
 #' The most minimal valid website is an empty "index.Rmd" and an empty
@@ -34,7 +34,7 @@
 #'       "packrat", "renv").}
 #'     }
 #'     Note that you can override which files are included or excluded via
-#'     settings in "_site.yml" (described below).}
+#'     settings in the site configuration file (described below).}
 #'   \item{Normally R Markdown renders documents as self-contained HTML.
 #'   However, \code{render_site} ensures that dependencies (e.g. CSS,
 #'   JavaScript, images, etc.) remain in external files. CSS/JavaScript
@@ -46,8 +46,8 @@
 #' \code{clean_site} function.
 #'
 #' @section Configuration:
-#' A "_site.yml" file can be used to configure the behavior of site generation.
-#' Here is an example configuration file:
+#' A "_site.yml" or "_site.yaml" file configures site generation. If both
+#' files exist, "_site.yml" takes precedence. Here is an example:
 #'
 #' \preformatted{
 #' name: my-website
@@ -159,7 +159,8 @@
 #' @return \code{render_site} returns the name of the site output file (relative
 #'   to the input directory). \code{clean_site} returns the names of the
 #'   generated files removed during cleaning. \code{site_config} returns the
-#'   contents of _site.yml as an R list. \code{default_site_generator} returns
+#'   contents of the site configuration file as an R list.
+#'   \code{default_site_generator} returns
 #'   the default site generator for R Markdown websites.
 #' @export
 render_site <- function(input = ".",
@@ -263,7 +264,7 @@ site_generator <- function(input = ".", output_format = NULL) {
   # normalize input
   input <- input_as_dir(input)
 
-  # if none found then look for a _site.yml file
+  # if none found then look for the standard site configuration file
   if (is.null(root)) {
     if (file.exists(site_config_file(input))) {
       return (default_site(input))
@@ -334,7 +335,7 @@ site_config <- function(input = ".", encoding = "UTF-8") {
     # return config
     config
 
-  # no _site.yml
+  # no site configuration file
   } else {
     NULL
   }
@@ -353,7 +354,7 @@ default_site_generator <- default_site <- function(input, output_format_filter =
   # get the site config
   config <- site_config(input)
   if (is.null(config))
-    stop("No site configuration (_site.yml) file found.")
+    stop("No site configuration (_site.yml or _site.yaml) file found.")
 
   # helper function to get all input files. includes all .Rmd and
   # .md files that don't start with "_" (note that we don't do this
@@ -673,7 +674,9 @@ input_as_dir <- function(input) {
 
 # get the path to the site config file
 site_config_file <- function(input) {
-  file.path(input, "_site.yml")
+  files <- file.path(input, c("_site.yml", "_site.yaml"))
+  config <- xfun::existing_files(files, first = TRUE, error = FALSE)
+  if (length(config)) config else files[1]
 }
 
 site_skeleton <- function(path, ...) {
