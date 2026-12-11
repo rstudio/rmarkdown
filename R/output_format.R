@@ -442,7 +442,11 @@ default_output_format <- function(input, output_yaml = NULL) {
   # if we can't find the function, default to html_document with no options
   if (!is.function(format_function))
     return(list(name = "html_document", options = list()))
-  format$options <- merge_lists(as.list(formals(format_function)),
+  # Required arguments have no default value for merge_lists() to inspect.
+  defaults <- as.list(formals(format_function))
+  required <- vapply(defaults, identical, logical(1), quote(expr = ))
+  supplied <- names(defaults) %in% names(format$options)
+  format$options <- merge_lists(defaults[!(required & supplied)],
                                 format$options,
                                 recursive = FALSE)
   format
