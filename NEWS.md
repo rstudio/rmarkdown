@@ -24,6 +24,8 @@
 
 - Website navigation now gives the mobile toggle an accessible name and exposes dropdown links as navigation lists (thanks, @emleddin #1943, @M-Colley #2663)).
 
+- R Markdown websites can use `_site.yaml` as well as `_site.yml` for site configuration (#2214).
+
 - Empty fenced Divs marked for LaTeX now produce empty environments without aborting Pandoc conversion (thanks, @cderv #2371, @M-Colley #2660).
 
 - Clearing a multiple-selection parameter in the Knit with Parameters dialog now passes `NULL` to the document instead of restoring its YAML default (thanks, @gadenbuie #1674, @M-Colley #2661).
