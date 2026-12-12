@@ -28,7 +28,8 @@ html_dependency_jqueryui <- function() {
     name = "jqueryui",
     version = version_jqueryui,
     src = pkg_file("rmd/h/jqueryui"),
-    script = "jquery-ui.min.js")
+    script = "jquery-ui.min.js",
+    stylesheet = "jquery-ui.min.css")
 }
 
 # Create an HTML dependency for Bootstrap
