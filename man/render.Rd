@@ -56,7 +56,12 @@ This allows for a choice of an alternate directory to which the output file
 should be written (the default output directory of that of the input file).
 If a path is provided with a filename in \code{output_file} the directory
 specified here will take precedence. Please note that any directory path
-provided will create any necessary directories if they do not exist.}
+provided will create any necessary directories if they do not exist.
+
+RStudio's Knit button uses the YAML \code{knit} field to select a custom
+rendering function. For direct calls to \code{render()}, supply
+\code{output_dir} as an argument, for example
+\code{render("report.Rmd", output_dir = "docs/html")}.}
 
 \item{output_options}{List of output options that can override the options
 specified in metadata (e.g. could be used to force \code{self_contained} or
