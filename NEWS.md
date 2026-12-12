@@ -30,6 +30,8 @@
 
 - In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (thanks, @lodumont #2611, M-Colley #2662).
 
+- Floating tables of contents in `html_document()` now highlight visible headings when other headings are inside inactive tabs (#2541).
+
 # rmarkdown 2.32
 
 - LaTeX auxiliary files (`.aux`, `.log`, etc.) generated while producing PDF output are now written to the output directory instead of the input directory. Previously `latexmk()` ran in the input file's directory, so PDF rendering failed when the input directory was read-only (e.g. in production or Shiny deployments) even when `output_dir` pointed to a writable location (thanks, @cderv #1975, @siddharthab #1615).
