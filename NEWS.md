@@ -16,6 +16,8 @@
 
 - Paged tables (`df_print: paged`) now display runs of spaces in cell values as-is instead of collapsing them to a single space, so a copied cell matches the data; long values still wrap as before (#2645).
 
+- Floating tables of contents now include the jQuery UI stylesheet, so widgets such as resizable Plotly plots retain their controls (#2551).
+
 - `pandoc_convert()` now invisibly returns the Pandoc command after a successful conversion (thanks, @estedeahora #2549, @M-Colley #2656).
 
 - `pdf_document(keep_md = TRUE)` saves the knitted Markdown even if LaTeX compilation fails (thanks, @M-Colley #2658, @dmurdoch #2446).
