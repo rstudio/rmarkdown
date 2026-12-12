@@ -183,6 +183,11 @@ NULL
 #' If a path is provided with a filename in \code{output_file} the directory
 #' specified here will take precedence. Please note that any directory path
 #' provided will create any necessary directories if they do not exist.
+#'
+#' RStudio's Knit button uses the YAML \code{knit} field to select a custom
+#' rendering function. For direct calls to \code{render()}, supply
+#' \code{output_dir} as an argument, for example
+#' \code{render("report.Rmd", output_dir = "docs/html")}.
 #' @param output_options List of output options that can override the options
 #' specified in metadata (e.g. could be used to force \code{self_contained} or
 #' \code{mathjax = "local"}). Note that this is only valid when the output
