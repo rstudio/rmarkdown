@@ -24,3 +24,44 @@ test_that("set_current_theme() informs shiny::getCurrentTheme()", {
   set_current_theme(NULL)
   expect_null(shiny::getCurrentTheme())
 })
+
+test_that("run picks the first ordinary document after the preferred defaults", {
+  skip_if_not_installed("shiny")
+  skip_if_not("local_mocked_bindings" %in% getNamespaceExports("testthat"))
+
+  tmp_dir <- withr::local_tempdir()
+  writeLines("Second document", file.path(tmp_dir, "beta.Rmd"))
+  writeLines("First document", file.path(tmp_dir, "alpha.Rmd"))
+
+  testthat::local_mocked_bindings(
+    runApp = function(appDir, ...) {
+      request <- list2env(list(PATH_INFO = "/", REQUEST_METHOD = "GET"))
+      expect_equal(appDir$httpHandler(request)$status, 200L)
+      environment(appDir$serverFuncSource())$file
+    },
+    .package = "shiny"
+  )
+
+  expect_identical(run(file = NULL, dir = tmp_dir), "alpha.Rmd")
+  expect_identical(run(dir = tmp_dir), "alpha.Rmd")
+
+  writeLines("<p>Index</p>", file.path(tmp_dir, "index.html"))
+  expect_identical(run(file = NULL, dir = tmp_dir), "index.html")
+
+  writeLines(c("---", "runtime: shiny", "---"), file.path(tmp_dir, "beta.Rmd"))
+  expect_identical(run(file = NULL, dir = tmp_dir), "beta.Rmd")
+})
+
+test_that("run reports when no default document can be served", {
+  skip_if_not_installed("shiny")
+  skip_if_not("local_mocked_bindings" %in% getNamespaceExports("testthat"))
+
+  tmp_dir <- withr::local_tempdir()
+  writeLines("A child document", file.path(tmp_dir, "_child.Rmd"))
+
+  testthat::local_mocked_bindings(
+    runApp = function(...) stop("Server started without a default document"),
+    .package = "shiny"
+  )
+  expect_error(run(file = NULL, dir = tmp_dir), "No default document was found")
+})
