@@ -71,13 +71,16 @@ paged_table_obj_sum <- function(x) {
     paste0(" [", dim_desc(x), "]" )
   }
 
-  obj_sum.default <- function(x) {
+  list_cell_summary <- function(x) {
+    if (inherits(x, "tbl_df") && xfun::loadable("tibble")) {
+      return(tibble::obj_sum(x))
+    }
     paste0(paged_table_type_sum(x), size_sum(x))
   }
 
   switch(class(x)[[1]],
          POSIXlt = rep("POSIXlt", length(x)),
-         list = vapply(x, obj_sum.default, character(1L)),
+         list = vapply(x, list_cell_summary, character(1L)),
          paste0(paged_table_type_sum(x), size_sum(x))
   )
 }
