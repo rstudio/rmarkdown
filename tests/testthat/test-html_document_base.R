@@ -67,3 +67,20 @@ test_that("data URIs in img tags are left untouched", {
   fmt$post_processor(list(), NULL, html, TRUE, FALSE)
   expect_identical(readLines(html), img)
 })
+
+test_that("HTML formats preserve source line breaks by default", {
+  fmt <- html_document_base(self_contained = FALSE)
+  expect_identical(
+    grep("^--wrap=", fmt$pandoc$args, value = TRUE),
+    "--wrap=preserve"
+  )
+
+  fmt <- html_document_base(
+    self_contained = FALSE,
+    pandoc_args = "--wrap=auto"
+  )
+  expect_identical(
+    grep("^--wrap=", fmt$pandoc$args, value = TRUE),
+    c("--wrap=preserve", "--wrap=auto")
+  )
+})
