@@ -19,19 +19,27 @@ window.initializeCodeFolding = function(show) {
   // select all R code blocks
   var rCodeBlocks = $('pre.r, pre.python, pre.bash, pre.sql, pre.cpp, pre.stan, pre.julia, pre.foldable');
   rCodeBlocks.each(function() {
+    var block = $(this);
     // skip if the block has fold-none class
-    if ($(this).hasClass('fold-none')) return;
+    if (block.hasClass('fold-none')) return;
+
+    // Pandoc puts code block attributes on the wrapper when it highlights code.
+    var source = block.parent('div.sourceCode');
+    var showLabel = block.attr('data-fold-show-text') ||
+      source.attr('data-fold-show-text') || 'Show';
+    var hideLabel = block.attr('data-fold-hide-text') ||
+      source.attr('data-fold-hide-text') || 'Hide';
 
     // create a collapsable div to wrap the code in
     var div = $('<div class="collapse r-code-collapse"></div>');
-    var showThis = (show || $(this).hasClass('fold-show')) && !$(this).hasClass('fold-hide');
+    var showThis = (show || block.hasClass('fold-show')) && !block.hasClass('fold-hide');
     var id = 'rcode-643E0F36' + currentIndex++;
     div.attr('id', id);
-    $(this).before(div);
-    $(this).detach().appendTo(div);
+    block.before(div);
+    block.detach().appendTo(div);
 
     // add a show code button right above
-    var showCodeText = $('<span>' + (showThis ? 'Hide' : 'Show') + '</span>');
+    var showCodeText = $('<span></span>').text(showThis ? hideLabel : showLabel);
     var showCodeButton = $('<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm code-folding-btn pull-right float-right"></button>');
     showCodeButton.append(showCodeText);
     showCodeButton
@@ -57,14 +65,14 @@ window.initializeCodeFolding = function(show) {
     //   * Change text
     //   * add a class for intermediate states styling
     div.on('hide.bs.collapse', function () {
-      showCodeText.text('Show');
+      showCodeText.text(showLabel);
       showCodeButton.addClass('btn-collapsing');
     });
     div.on('hidden.bs.collapse', function () {
       showCodeButton.removeClass('btn-collapsing');
     });
     div.on('show.bs.collapse', function () {
-      showCodeText.text('Hide');
+      showCodeText.text(hideLabel);
       showCodeButton.addClass('btn-expanding');
     });
     div.on('shown.bs.collapse', function () {

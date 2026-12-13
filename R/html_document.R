@@ -300,6 +300,12 @@
 #'  `fold-none` to disable, `fold-hide` to initially hide,
 #'  `fold-show` to initially show.
 #'
+#'  To customize a block's button labels, set the `data-fold-show-text` and
+#'  `data-fold-hide-text` attributes. In a knitr chunk, the option
+#'  `attr.source = 'data-fold-show-text="Show model"'` labels the closed block
+#'  "Show model". For fenced Markdown blocks, use the block's attribute list.
+#'  Empty and omitted attributes use the default labels.
+#'
 #' @section Tabbed Sections:
 #'
 #'  You can organize content using tabs by applying the `.tabset` class
