@@ -28,6 +28,8 @@
 
 - Clearing a multiple-selection parameter in the Knit with Parameters dialog now passes `NULL` to the document instead of restoring its YAML default (thanks, @gadenbuie #1674, @M-Colley #2661).
 
+- HTML code-folding buttons support custom Show and Hide labels on individual code blocks (#2613).
+
 - In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (thanks, @lodumont #2611, M-Colley #2662).
 
 # rmarkdown 2.32
