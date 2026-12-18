@@ -12,6 +12,11 @@ html_extras_for_document <- function(knit_meta, runtime, dependency_resolver,
   all_dependencies <- append(all_dependencies, flatten_html_dependencies(knit_meta))
   extras$dependencies <- dependency_resolver(all_dependencies)
 
+  # htmltools records rendered tags$head() content in knitr's metadata.
+  extras$in_header <- unlist(flatten_dependencies(
+    knit_meta, function(item) inherits(item, "shiny_head")
+  ), use.names = FALSE)
+
   # return extras
   extras
 }

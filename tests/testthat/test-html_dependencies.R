@@ -264,3 +264,54 @@ test_that("a lib_dir under the output dir still yields a plain relative ref", {
   html <- html_dependencies_as_string(list(dep), lib_dir, output_dir)
   expect_match(as.character(html), "\"lib/descend-1\\.0/styles\\.css\"")
 })
+
+test_that("htmltools head tags from chunks appear in the document head", {
+  skip_if_not_pandoc("2.8")
+  skip_if_not_installed("xml2")
+  skip_if_not_installed("withr")
+  rmd <- local_rmd_file(c(
+    "---",
+    "title: Test head tags",
+    "header-includes:",
+    "  - '<meta name=\"yaml-head\" content=\"metadata\">'",
+    "---",
+    "",
+    "```{r echo=FALSE}",
+    "htmltools::tagList(",
+    "  htmltools::tags$head(",
+    "    htmltools::tags$meta(name = 'chunk-head-first', content = 'one'),",
+    "    htmltools::tags$script(id = 'chunk-script', 'window.headProbe = true;')",
+    "  ),",
+    "  htmltools::tags$p(id = 'chunk-body', 'Body content')",
+    ")",
+    "```",
+    "",
+    "```{r echo=FALSE}",
+    "htmltools::tags$head(htmltools::tags$meta(name = 'chunk-head-second', content = 'two'))",
+    "```"
+  ))
+
+  for (resolver in list(NULL, function(dependencies) list())) {
+    for (self_contained in c(FALSE, TRUE)) {
+      format <- html_document(
+        math_method = NULL,
+        dependency_resolver = resolver,
+        self_contained = self_contained
+      )
+      out <- render(rmd, format, quiet = TRUE)
+      html <- xml2::read_html(out)
+      headers <- xml2::xml_find_all(
+        html, "//head/meta[@name = 'yaml-head' or starts-with(@name, 'chunk-head-')]"
+      )
+      expect_identical(
+        xml2::xml_attr(headers, "name"),
+        c("yaml-head", "chunk-head-first", "chunk-head-second")
+      )
+      expect_identical(xml2::xml_attr(headers, "content"), c("metadata", "one", "two"))
+      script <- xml2::xml_find_first(html, "//head/script[@id = 'chunk-script']")
+      expect_identical(xml2::xml_text(script), "window.headProbe = true;")
+      body <- xml2::xml_find_first(html, "//body//p[@id = 'chunk-body']")
+      expect_identical(xml2::xml_text(body), "Body content")
+    }
+  }
+})
