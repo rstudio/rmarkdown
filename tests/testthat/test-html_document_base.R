@@ -67,3 +67,39 @@ test_that("data URIs in img tags are left untouched", {
   fmt$post_processor(list(), NULL, html, TRUE, FALSE)
   expect_identical(readLines(html), img)
 })
+
+test_that("YAML header includes are kept with generated and explicit HTML includes", {
+  skip_if_not_pandoc("2.8")
+  skip_if_not_installed("withr")
+
+  rmd <- local_rmd_file(c(
+    "---",
+    "title: Header test",
+    "header-includes:",
+    "  - |",
+    "    ```{=html}",
+    "    <meta name='yaml-header' content='metadata' />",
+    "    ```",
+    "  - |",
+    "    ```{=latex}",
+    "    not-for-html",
+    "    ```",
+    "---",
+    "",
+    "Document body"
+  ))
+  header <- withr::local_tempfile(fileext = ".html")
+  xfun::write_utf8("<meta name='file-header' content='file' />", header)
+  for (header_file in list(NULL, includes(in_header = header))) {
+    format <- html_document(math_method = NULL, includes = header_file)
+    html <- .render_and_read(rmd, output_format = format)
+    yaml_header <- grep("yaml-header", html, fixed = TRUE)
+    expect_length(yaml_header, 1)
+    expect_false(any(grepl("not-for-html", html, fixed = TRUE)))
+    if (!is.null(header_file)) {
+      file_header <- grep("file-header", html, fixed = TRUE)
+      expect_length(file_header, 1)
+      expect_lt(yaml_header, file_header)
+    }
+  }
+})
