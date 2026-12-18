@@ -1,7 +1,9 @@
 test_that("beamer_presentation() incorporates latex dependencies", {
   expected_dependencies <- c(
-    "\\usepackage{longtable}", # from extra_dependencies
-    "\\usepackage{hyperref}" # from knit_meta
+    # from extra_dependencies
+    "\\csname @ifpackageloaded\\endcsname{longtable}{}{\\usepackage{longtable}}",
+    # from knit_meta
+    "\\csname @ifpackageloaded\\endcsname{hyperref}{}{\\usepackage{hyperref}}"
   )
 
   extra_dependencies <- list(

@@ -20,6 +20,8 @@
 
 - `pdf_document(keep_md = TRUE)` saves the knitted Markdown even if LaTeX compilation fails (thanks, @M-Colley #2658, @dmurdoch #2446).
 
+- LaTeX dependencies without package options leave previously loaded packages and their options intact (#2546).
+
 - `powerpoint_presentation()` accepts `monofont` as an output format option for setting the code font (thanks, @apreshill #2081, @M-Colley #2659).
 
 - Website navigation now gives the mobile toggle an accessible name and exposes dropdown links as navigation lists (thanks, @emleddin #1943, @M-Colley #2663)).
