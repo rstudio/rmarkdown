@@ -14,7 +14,7 @@
 
 - The math-engine Pandoc arguments (`--mathjax`, `--katex`, `--webtex`, `--mathml`, `--gladtex`) are now emitted as `--math-method=ENGINE[:URL]` when Pandoc >= 3.11 is available, since Pandoc 3.11 deprecated the per-engine flags and emits a `Deprecated: --mathjax. Use --math-method=mathjax[:URL] instead.` warning for them (thanks, @neuwirthe, #2638).
 
-- Paged tables now display the dimensions of nested tibbles in list columns (#2412).
+- Paged tables now display the dimensions of nested tibbles in list columns (thanks, @cderv #2412, @M-Colley #2676).
 
 - Paged tables (`df_print: paged`) now display runs of spaces in cell values as-is instead of collapsing them to a single space, so a copied cell matches the data; long values still wrap as before (#2645).
 
