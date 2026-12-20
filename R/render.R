@@ -210,8 +210,9 @@ NULL
 #' @param envir The environment in which the code chunks are to be evaluated
 #' during knitting (can use \code{\link{new.env}()} to guarantee an empty new
 #' environment).
-#' @param run_pandoc An option for whether to run pandoc to convert Markdown
-#' output.
+#' @param run_pandoc Whether to run Pandoc to convert the Markdown output.
+#' When \code{FALSE}, \code{render()} returns the intermediate Markdown file
+#' path. The \code{output_file} argument names the converted document.
 #' @param quiet An option to suppress printing during rendering from knitr,
 #'   pandoc command line and others. To only suppress printing of the last
 #'   "Output created: " message, you can set \code{rmarkdown.render.message} to
