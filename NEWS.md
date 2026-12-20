@@ -30,7 +30,7 @@
 
 - In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (thanks, @lodumont #2611, M-Colley #2662).
 
-- Floating tables of contents in `html_document()` now highlight visible headings when other headings are inside inactive tabs (#2541).
+- Floating tables of contents in `html_document()` now highlight visible headings when other headings are inside inactive tabs (thanks, @MrNoClue #2541, @M-Colley #2672).
 
 # rmarkdown 2.32
 
