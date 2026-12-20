@@ -20,12 +20,11 @@
 #' Many aspects of the LaTeX template used to create PDF documents can be
 #' customized using metadata. For example:
 #'
-#' \tabular{l}{
-#' \code{---} \cr
-#' \code{title: "Crop Analysis Q3 2013"} \cr
-#' \code{fontsize: 11pt} \cr
-#' \code{geometry: margin=1in} \cr
-#' \code{---}
+#' \preformatted{---
+#' title: "Crop Analysis Q3 2013"
+#' fontsize: 11pt
+#' geometry: margin=1in
+#' ---
 #' }
 #'
 #' Available metadata variables include:
