@@ -1,5 +1,7 @@
 # rmarkdown 2.33
 
+- HTML output preserves YAML `header-includes` when rendering with Pandoc header files (thanks, @cderv #2528, @M-Colley #2664).
+
 - `html_document_base(self_contained = FALSE)` no longer runs inline `data:` image sources through `URLdecode()` while making image paths relative, which was very slow for large base64 images (thanks, @mrcaseb #2649, @Don-Yin #2651).
 
 - `find_external_resources()` now discovers child documents specified in in-body chunk options, so rendering with `intermediates_dir` no longer fails to find them (thanks, @maelle #2393, @Don-Yin #2647).
@@ -31,6 +33,8 @@
 - Clearing a multiple-selection parameter in the Knit with Parameters dialog now passes `NULL` to the document instead of restoring its YAML default (thanks, @gadenbuie #1674, @M-Colley #2661).
 
 - In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (thanks, @lodumont #2611, M-Colley #2662).
+
+- HTML output includes `htmltools::tags$head()` content returned by code chunks in the document head (thanks, @daattali #2475, @M-Colley #2664).
 
 - Floating tables of contents in `html_document()` now highlight visible headings when other headings are inside inactive tabs (thanks, @MrNoClue #2541, @M-Colley #2672).
 
