@@ -16,6 +16,8 @@
 
 - The math-engine Pandoc arguments (`--mathjax`, `--katex`, `--webtex`, `--mathml`, `--gladtex`) are now emitted as `--math-method=ENGINE[:URL]` when Pandoc >= 3.11 is available, since Pandoc 3.11 deprecated the per-engine flags and emits a `Deprecated: --mathjax. Use --math-method=mathjax[:URL] instead.` warning for them (thanks, @neuwirthe, #2638).
 
+- Paged tables now display the dimensions of nested tibbles in list columns (thanks, @cderv #2412, @M-Colley #2676).
+
 - Paged tables (`df_print: paged`) now display runs of spaces in cell values as-is instead of collapsing them to a single space, so a copied cell matches the data; long values still wrap as before (#2645).
 
 - `pandoc_convert()` now invisibly returns the Pandoc command after a successful conversion (thanks, @estedeahora #2549, @M-Colley #2656).
@@ -33,6 +35,8 @@
 - In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (thanks, @lodumont #2611, M-Colley #2662).
 
 - HTML output includes `htmltools::tags$head()` content returned by code chunks in the document head (thanks, @daattali #2475).
+
+- Floating tables of contents in `html_document()` now highlight visible headings when other headings are inside inactive tabs (thanks, @MrNoClue #2541, @M-Colley #2672).
 
 # rmarkdown 2.32
 
