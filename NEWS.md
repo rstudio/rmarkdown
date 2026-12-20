@@ -1,6 +1,6 @@
 # rmarkdown 2.33
 
-- HTML output preserves YAML `header-includes` when rendering with Pandoc header files (#2528).
+- HTML output preserves YAML `header-includes` when rendering with Pandoc header files (thanks, @cderv #2528, @M-Colley #2664).
 
 - `html_document_base(self_contained = FALSE)` no longer runs inline `data:` image sources through `URLdecode()` while making image paths relative, which was very slow for large base64 images (thanks, @mrcaseb #2649, @Don-Yin #2651).
 
@@ -34,7 +34,7 @@
 
 - In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (thanks, @lodumont #2611, M-Colley #2662).
 
-- HTML output includes `htmltools::tags$head()` content returned by code chunks in the document head (thanks, @daattali #2475).
+- HTML output includes `htmltools::tags$head()` content returned by code chunks in the document head (thanks, @daattali #2475, @M-Colley #2664).
 
 - Floating tables of contents in `html_document()` now highlight visible headings when other headings are inside inactive tabs (thanks, @MrNoClue #2541, @M-Colley #2672).
 
