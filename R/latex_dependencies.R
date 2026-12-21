@@ -50,9 +50,17 @@ latex_dependencies <- function(x = list()) {
 latex_dependencies_as_string <- function(dependencies) {
   lines <- sapply(dependencies, function(dep) {
     opts <- paste(dep$options, collapse = ",")
-    if (opts != "") opts <- paste0("[", opts, "]")
-    # \\usepackage[opt1,opt2]{pkgname}
-    pkg <- paste0("\\usepackage", opts, "{", dep$name, "}")
+    pkg <- if (opts != "") {
+      paste0("\\usepackage[", opts, "]{", dep$name, "}")
+    } else {
+      # Reloading without options can clear the options of a loaded package.
+      packages <- strsplit(as.character(dep$name), ",", fixed = TRUE)
+      packages <- trimws(unlist(packages, use.names = FALSE))
+      sprintf(
+        "\\csname @ifpackageloaded\\endcsname{%s}{}{\\usepackage{%s}}",
+        packages, packages
+      )
+    }
     one_string(c(pkg, dep$extra_lines))
   })
   one_string(unique(lines))

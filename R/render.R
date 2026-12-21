@@ -168,21 +168,20 @@ NULL
 #' must explicitly set all the options you want when you construct the object.
 #' If you pass a string, the output format will use the output parameters in
 #' the YAML header or \code{_output.yml}.
-#' @param output_file The name of the output file. If using \code{NULL} then the
-#' output filename will be based on filename for the input file. If a filename
-#' is provided, a path to the output file can also be provided. Note that the
-#' \code{output_dir} option allows for specifying the output file path as well,
-#' however, if also specifying the path, the directory must exist. If
+#' @param output_file The name of the output file. If \code{NULL}, the name is
+#' based on the input filename. When \code{output_dir} is \code{NULL}, a relative
+#' path in \code{output_file} is resolved from the directory containing
+#' \code{input}, and the destination directory must already exist. If
 #' \code{output_file} is specified but does not have a file extension, an
 #' extension will be automatically added according to the output format. To
 #' avoid the automatic file extension, put the \code{output_file} value in
 #' \code{\link{I}()}, e.g., \code{I('my-output')}.
 #' @param output_dir The output directory for the rendered \code{output_file}.
-#' This allows for a choice of an alternate directory to which the output file
-#' should be written (the default output directory of that of the input file).
-#' If a path is provided with a filename in \code{output_file} the directory
-#' specified here will take precedence. Please note that any directory path
-#' provided will create any necessary directories if they do not exist.
+#' A relative path is resolved from the working directory when \code{render()}
+#' is called. If supplied, \code{output_dir} replaces the directory component
+#' of \code{output_file}, and missing directories in \code{output_dir} are
+#' created. If both arguments are \code{NULL}, the output is written to the
+#' directory containing \code{input}.
 #' @param output_options List of output options that can override the options
 #' specified in metadata (e.g. could be used to force \code{self_contained} or
 #' \code{mathjax = "local"}). Note that this is only valid when the output
@@ -211,8 +210,9 @@ NULL
 #' @param envir The environment in which the code chunks are to be evaluated
 #' during knitting (can use \code{\link{new.env}()} to guarantee an empty new
 #' environment).
-#' @param run_pandoc An option for whether to run pandoc to convert Markdown
-#' output.
+#' @param run_pandoc Whether to run Pandoc to convert the Markdown output.
+#' When \code{FALSE}, \code{render()} returns the intermediate Markdown file
+#' path. The \code{output_file} argument names the converted document.
 #' @param quiet An option to suppress printing during rendering from knitr,
 #'   pandoc command line and others. To only suppress printing of the last
 #'   "Output created: " message, you can set \code{rmarkdown.render.message} to
@@ -901,6 +901,13 @@ render <- function(input,
       # Context in https://github.com/rstudio/rmarkdown/pull/2249
       output_format$pandoc$args <- c(output_format$pandoc$args,
                                      pandoc_include_args(in_header = pkg_file("rmd/h/shiny-header.html")))
+    }
+
+    if (is_pandoc_to_html(output_format$pandoc)) {
+      output_format$pandoc$args <- c(
+        pandoc_html_yaml_header_args(input, front_matter, output_format$pandoc),
+        output_format$pandoc$args
+      )
     }
 
     perf_timer_stop("pre-processor")
