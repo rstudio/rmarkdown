@@ -1,5 +1,7 @@
 # rmarkdown 2.33
 
+- HTML output preserves YAML `header-includes` when rendering with Pandoc header files (thanks, @cderv #2528, @M-Colley #2664).
+
 - `html_document_base(self_contained = FALSE)` no longer runs inline `data:` image sources through `URLdecode()` while making image paths relative, which was very slow for large base64 images (thanks, @mrcaseb #2649, @Don-Yin #2651).
 
 - `find_external_resources()` now discovers child documents specified in in-body chunk options, so rendering with `intermediates_dir` no longer fails to find them (thanks, @maelle #2393, @Don-Yin #2647).
@@ -14,11 +16,15 @@
 
 - The math-engine Pandoc arguments (`--mathjax`, `--katex`, `--webtex`, `--mathml`, `--gladtex`) are now emitted as `--math-method=ENGINE[:URL]` when Pandoc >= 3.11 is available, since Pandoc 3.11 deprecated the per-engine flags and emits a `Deprecated: --mathjax. Use --math-method=mathjax[:URL] instead.` warning for them (thanks, @neuwirthe, #2638).
 
+- Paged tables now display the dimensions of nested tibbles in list columns (thanks, @cderv #2412, @M-Colley #2676).
+
 - Paged tables (`df_print: paged`) now display runs of spaces in cell values as-is instead of collapsing them to a single space, so a copied cell matches the data; long values still wrap as before (#2645).
 
 - `pandoc_convert()` now invisibly returns the Pandoc command after a successful conversion (thanks, @estedeahora #2549, @M-Colley #2656).
 
 - `pdf_document(keep_md = TRUE)` saves the knitted Markdown even if LaTeX compilation fails (thanks, @M-Colley #2658, @dmurdoch #2446).
+
+- LaTeX dependencies without package options leave previously loaded packages and their options intact (thanks, @cderv #2546, @M-Colley #2678).
 
 - `powerpoint_presentation()` accepts `monofont` as an output format option for setting the code font (thanks, @apreshill #2081, @M-Colley #2659).
 
@@ -29,6 +35,10 @@
 - Clearing a multiple-selection parameter in the Knit with Parameters dialog now passes `NULL` to the document instead of restoring its YAML default (thanks, @gadenbuie #1674, @M-Colley #2661).
 
 - In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (thanks, @lodumont #2611, M-Colley #2662).
+
+- HTML output includes `htmltools::tags$head()` content returned by code chunks in the document head (thanks, @daattali #2475, @M-Colley #2664).
+
+- Floating tables of contents in `html_document()` now highlight visible headings when other headings are inside inactive tabs (thanks, @MrNoClue #2541, @M-Colley #2672).
 
 # rmarkdown 2.32
 

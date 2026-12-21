@@ -657,8 +657,8 @@
                   // Stores the index of the closest anchor
                   closestAnchorIdx = null,
 
-                  // Keeps a reference to all anchors
-                  anchors = $(self.options.context).find("div[data-unique]"),
+                  // Ignore anchors in hidden content, such as inactive tabs
+                  anchors = $(self.options.context).find("div[data-unique]:visible"),
 
                   anchorText;
 
@@ -672,6 +672,10 @@
                     return false;
                   }
                 });
+
+                if (closestAnchorIdx === null) {
+                  return;
+                }
 
                 anchorText = $(anchors[closestAnchorIdx]).attr("data-unique");
 
