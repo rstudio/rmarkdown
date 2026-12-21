@@ -167,3 +167,26 @@ test_that("output format dependencies are merged once per name", {
     merge_output_format_dependencies(fmt, list(d1, d1, d2, d1, d2))
   )
 })
+
+test_that("YAML can supply a required output format argument", {
+  name <- basename(tempfile("rmarkdown_test_format_"))
+  format_function <- function(repo, number = NULL, action = "create", other, ...) {
+    stop("The output format function should not run when reading its options.")
+  }
+  assign(name, format_function, envir = globalenv())
+  withr::defer(rm(list = name, envir = globalenv()))
+
+  input <- withr::local_tempfile(fileext = ".Rmd")
+  writeLines(c(
+    "---", "output:", paste0("  ", name, ":"),
+    "    repo: selected/repo", "    number: 1", "---"
+  ), input)
+
+  defaults <- as.list(formals(format_function))
+  expected <- c(defaults[c("action", "other", "...")],
+                list(repo = "selected/repo", number = 1L))
+  expect_identical(
+    default_output_format(input),
+    list(name = name, options = expected)
+  )
+})
