@@ -29,11 +29,11 @@ github_document(
 
 \item{number_sections}{\code{TRUE} to number section headings}
 
-\item{math_method}{\code{"default"} means that \href{https://github.blog/changelog/2022-05-19-render-mathematical-expressions-in-markdown/}{native Github support}
-for math notations using Mathjax syntax will be used. Other possible value
-is \code{"webtex"} where equation will be rendered to an image in the resulting
-Markdown. See \code{\link[=html_document]{html_document()}} for option to change webtex URL. Set \code{math_method}to
-\code{NULL} to opt-out any math treatment.}
+\item{math_method}{\code{"default"} means that native Github support for math
+notations using Mathjax syntax will be used. Other possible value is
+\code{"webtex"} where equation will be rendered to an image in the resulting
+Markdown. See \code{\link[=html_document]{html_document()}} for option to change webtex URL. Set
+\code{math_method}to \code{NULL} to opt-out any math treatment.}
 
 \item{preserve_yaml}{Preserve YAML front matter in final document.}
 
@@ -82,17 +82,19 @@ R Markdown output format to pass to \code{\link[=render]{render()}}
 Format for converting from R Markdown to GitHub Flavored Markdown.
 }
 \details{
-See the \href{https://rmarkdown.rstudio.com/github_document_format.html}{online documentation} for additional details on using the \code{github_document()}
-format.
+See the \href{https://rmarkdown.rstudio.com/github_document_format.html}{online documentation} for
+additional details on using the \code{github_document()} format.
 }
 \section{About Math support}{
 Default behavior is to keep any inline equation using \code{$} and any block
 equation using \verb{$$} in the resulting markdown as Github will process those
-using Mathjax. \strong{This feature is only available with Pandoc 2.10.1 and above}
+using Mathjax. \strong{This feature is only available with Pandoc 2.10.1 and
+above}
 
-When using \code{"webtex"}, PNG images with a white background are used by default so
-that it shows correctly on Github on both light and dark theme. You can
-choose to only output SVG for better quality by changing the URL used:
+When using \code{"webtex"}, PNG images with a white background are used by
+default so that it shows correctly on Github on both light and dark theme.
+You can choose to only output SVG for better quality by changing the URL
+used:
 
 \if{html}{\out{<div class="sourceCode yaml">}}\preformatted{output:
   github_document:
@@ -101,8 +103,10 @@ choose to only output SVG for better quality by changing the URL used:
       url: https://latex.codecogs.com/svg.image?
 }\if{html}{\out{</div>}}
 
-Background or fonts color cannot be changed for now and your equation may not be visible on dark theme.
+Background or fonts color cannot be changed for now and your equation may
+not be visible on dark theme.
 
-Using \code{"webtex"} will be the default with Pandoc 2.0.4 until Pandoc 2.10. Before 2.0.4, Github document output does not support math.
+Using \code{"webtex"} will be the default with Pandoc 2.0.4 until Pandoc 2.10.
+Before 2.0.4, Github document output does not support math.
 }
 

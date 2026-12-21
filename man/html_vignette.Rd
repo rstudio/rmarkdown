@@ -142,5 +142,11 @@ The default initial state of code folding respects the value given to the
 \code{code_folding} parameter. To override the behavior individually, add
 \code{fold-none} to disable, \code{fold-hide} to initially hide,
 \code{fold-show} to initially show.
+
+To customize a block's button labels, set the \code{data-fold-show-text} and
+\code{data-fold-hide-text} attributes. In a knitr chunk, the option
+\code{attr.source = 'data-fold-show-text="Show model"'} labels the closed block
+"Show model". For fenced Markdown blocks, use the block's attribute list.
+Empty and omitted attributes use the default labels.
 }
 

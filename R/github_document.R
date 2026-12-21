@@ -3,17 +3,16 @@
 #' Format for converting from R Markdown to GitHub Flavored Markdown.
 #'
 #' See the [online
-#' documentation](https://rmarkdown.rstudio.com/github_document_format.html) for additional details on using the `github_document()`
-#' format.
+#' documentation](https://rmarkdown.rstudio.com/github_document_format.html) for
+#' additional details on using the `github_document()` format.
 #' @inheritParams output_format
 #' @inheritParams html_document
 #' @inheritParams md_document
-#' @param math_method `"default"` means that [native Github
-#'   support](https://github.blog/changelog/2022-05-19-render-mathematical-expressions-in-markdown/)
-#'    for math notations using Mathjax syntax will be used. Other possible value
-#'   is `"webtex"` where equation will be rendered to an image in the resulting
-#'   Markdown. See [html_document()] for option to change webtex URL. Set `math_method`to
-#'   `NULL` to opt-out any math treatment.
+#' @param math_method `"default"` means that native Github support for math
+#'   notations using Mathjax syntax will be used. Other possible value is
+#'   `"webtex"` where equation will be rendered to an image in the resulting
+#'   Markdown. See [html_document()] for option to change webtex URL. Set
+#'   `math_method`to `NULL` to opt-out any math treatment.
 #' @param hard_line_breaks `TRUE` to generate markdown that uses a simple
 #'   newline to represent a line break (as opposed to two-spaces and a newline).
 #' @param html_preview `TRUE` to also generate an HTML file for the purpose of
@@ -23,13 +22,15 @@
 #'
 #' @details # About Math support
 #'
-#' Default behavior is to keep any inline equation using `$` and any block
-#' equation using `$$` in the resulting markdown as Github will process those
-#' using Mathjax. **This feature is only available with Pandoc 2.10.1 and above**
+#'   Default behavior is to keep any inline equation using `$` and any block
+#'   equation using `$$` in the resulting markdown as Github will process those
+#'   using Mathjax. **This feature is only available with Pandoc 2.10.1 and
+#'   above**
 #'
-#' When using `"webtex"`, PNG images with a white background are used by default so
-#' that it shows correctly on Github on both light and dark theme. You can
-#' choose to only output SVG for better quality by changing the URL used:
+#'   When using `"webtex"`, PNG images with a white background are used by
+#'   default so that it shows correctly on Github on both light and dark theme.
+#'   You can choose to only output SVG for better quality by changing the URL
+#'   used:
 #'
 #' ```yaml
 #' output:
@@ -39,9 +40,11 @@
 #'       url: https://latex.codecogs.com/svg.image?
 #' ```
 #'
-#' Background or fonts color cannot be changed for now and your equation may not be visible on dark theme.
+#'   Background or fonts color cannot be changed for now and your equation may
+#'   not be visible on dark theme.
 #'
-#' Using `"webtex"` will be the default with Pandoc 2.0.4 until Pandoc 2.10. Before 2.0.4, Github document output does not support math.
+#'   Using `"webtex"` will be the default with Pandoc 2.0.4 until Pandoc 2.10.
+#'   Before 2.0.4, Github document output does not support math.
 #'
 #' @return R Markdown output format to pass to [render()]
 #' @export
