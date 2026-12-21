@@ -60,7 +60,7 @@ directory containing \code{input}.
 RStudio's Knit button uses the YAML \code{knit} field to select a custom
 rendering function. For direct calls to \code{render()}, supply
 \code{output_dir} as an argument, for example
-\code{render("report.Rmd", output_dir = "docs/html")}.}
+\code{rmarkdown::render("report.Rmd", output_dir = "docs/html")}.}
 
 \item{output_options}{List of output options that can override the options
 specified in metadata (e.g. could be used to force \code{self_contained} or
