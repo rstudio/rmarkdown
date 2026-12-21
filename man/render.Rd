@@ -55,7 +55,12 @@ A relative path is resolved from the working directory when \code{render()}
 is called. If supplied, \code{output_dir} replaces the directory component
 of \code{output_file}, and missing directories in \code{output_dir} are
 created. If both arguments are \code{NULL}, the output is written to the
-directory containing \code{input}.}
+directory containing \code{input}.
+
+RStudio's Knit button uses the YAML \code{knit} field to select a custom
+rendering function. For direct calls to \code{render()}, supply
+\code{output_dir} as an argument, for example
+\code{rmarkdown::render("report.Rmd", output_dir = "docs/html")}.}
 
 \item{output_options}{List of output options that can override the options
 specified in metadata (e.g. could be used to force \code{self_contained} or
