@@ -1,3 +1,6 @@
+# rmarkdown 2.34
+
+
 # rmarkdown 2.33
 
 - HTML output preserves YAML `header-includes` when rendering with Pandoc header files (thanks, @cderv #2528, @M-Colley #2664).
