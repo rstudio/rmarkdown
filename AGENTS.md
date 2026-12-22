@@ -1,0 +1,3 @@
+- Never hard-wrap entries in `NEWS.md`.
+- Follow existing `NEWS.md` item format, especially by acknowledging issue and PR authors (for example, `thanks, @name, #issue`).
+- Nontrivial PRs, such as fixes or features beyond typos or simple documentation changes, should add a `NEWS.md` entry.
