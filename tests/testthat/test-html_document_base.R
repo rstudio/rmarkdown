@@ -129,7 +129,10 @@ test_that("HTML source wrapping honors explicit Pandoc options", {
     for (args in list(paste0("--wrap=", mode), c("--wrap", mode))) {
       paragraph <- render_paragraph(args, args[[1]])
       if (mode == "auto") {
-        expect_gt(length(strsplit(paragraph, "\n", fixed = TRUE)[[1]]), 2L)
+        # Pandoc 2.17 added column-width wrapping to the HTML writer.
+        if (pandoc_available("2.17")) {
+          expect_gt(length(strsplit(paragraph, "\n", fixed = TRUE)[[1]]), 2L)
+        }
         expect_identical(gsub("\n", " ", paragraph, fixed = TRUE), unwrapped)
       } else {
         expect_identical(paragraph, if (mode == "preserve") preserved else unwrapped)
