@@ -22,6 +22,23 @@ test_that("anchor_sections() adds correct component", {
   expect_equal(components$args, c("--metadata", "rmd_anchor_depth=3"))
 })
 
+test_that("a floating TOC includes the jQuery UI stylesheet", {
+  skip_if_not_pandoc()
+  skip_if_not_installed("xml2")
+
+  input <- file.path(withr::local_tempdir(), "toc.Rmd")
+  writeLines(c("---", "title: Floating TOC", "---", "", "# Section"), input)
+  format <- html_document(toc = TRUE, toc_float = TRUE, self_contained = FALSE)
+  output <- render(input, format, quiet = TRUE)
+  html <- xml2::read_html(output)
+  stylesheet_links <- xml2::xml_find_all(html, "//link[@rel='stylesheet']")
+  styles <- xml2::xml_attr(stylesheet_links, "href")
+  jqueryui <- styles[endsWith(styles, "/jquery-ui.min.css")]
+
+  expect_length(jqueryui, 1)
+  expect_true(file.exists(file.path(dirname(output), jqueryui)))
+})
+
 test_that("website navigation provides a named toggle and native lists", {
   skip_if_not_installed("xml2")
   navbar <- navbar_html(list(left = list(list(

@@ -104,19 +104,21 @@ test_that("YAML header includes are kept with generated and explicit HTML includ
   }
 })
 
-test_that("HTML formats preserve source line breaks by default", {
-  fmt <- html_document_base(self_contained = FALSE)
-  expect_identical(
-    grep("^--wrap=", fmt$pandoc$args, value = TRUE),
-    "--wrap=preserve"
-  )
+test_that("HTML source wrapping honors explicit Pandoc options", {
+  skip_if_not_pandoc("2.8")
+  skip_if_not_installed("withr")
 
-  fmt <- html_document_base(
-    self_contained = FALSE,
-    pandoc_args = "--wrap=auto"
-  )
-  expect_identical(
-    grep("^--wrap=", fmt$pandoc$args, value = TRUE),
-    c("--wrap=preserve", "--wrap=auto")
-  )
+  first <- "The first line of the paragraph."
+  second <- "The second line of the paragraph."
+  rmd <- local_rmd_file("---", "title: HTML wrapping", "---", "", first, second)
+
+  render_html <- function(pandoc_args = NULL) {
+    format <- html_document(self_contained = FALSE, pandoc_args = c("--columns=100", pandoc_args))
+    paste(.render_and_read(rmd, output_format = format), collapse = "\n")
+  }
+
+  expect_match(render_html(), paste0("<p>", first, "\n", second, "</p>"), fixed = TRUE)
+  for (args in list("--wrap=auto", c("--wrap", "auto"))) {
+    expect_match(render_html(args), paste0("<p>", first, " ", second, "</p>"), fixed = TRUE)
+  }
 })

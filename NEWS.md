@@ -1,3 +1,7 @@
+# rmarkdown 2.34
+
+- HTML output formats now use Pandoc's `--wrap=preserve` to preserve line breaks in the HTML source. Pass `pandoc_args = "--wrap=auto"` to restore automatic wrapping (thanks, @eliocamp #2369, @M-Colley #2675).
+
 # rmarkdown 2.33
 
 - HTML output preserves YAML `header-includes` when rendering with Pandoc header files (thanks, @cderv #2528, @M-Colley #2664).
@@ -6,13 +10,15 @@
 
 - `find_external_resources()` now discovers child documents specified in in-body chunk options, so rendering with `intermediates_dir` no longer fails to find them (thanks, @maelle #2393, @Don-Yin #2647).
 
+- `default_output_format()` now reads required custom output format arguments from YAML (thanks, @MilesMcBain #2407, @M-Colley #2668).
+
 - `html_notebook()` now prints character vectors once when rendered with `render()` (thanks, @janusvm #1568, @M-Colley #2657).
 
 - Fixed an error (`Paths can't start with 'inst'`) when rendering `runtime: shiny_prerendered` documents with the rmarkdown package loaded by `pkgload::load_all()` (e.g. during development with `devtools::test()`). HTML dependencies located in a source package's `inst/` directory are now serialized relative to the package's installed layout, so they can be resolved with `system.file()` under both installed and dev-loaded packages.
 
-- `md_document(variant = "markdown_github")` now signals a deprecation warning, as Pandoc deprecated the `markdown_github` format in favor of `gfm` (which is also more accurate). The variant is still passed through to Pandoc for now and rendering succeeds as before, but please switch to `variant = "gfm"`. Note that under the strict `RMARKDOWN_PANDOC_ERROR_ON_WARNING` mode (see below), rendering with `variant = "markdown_github"` now aborts on Pandoc's own deprecation warning for this format; this is expected, as that mode is designed to surface any Pandoc deprecation.
+- If a directory contains several R Markdown documents and has no preferred entry document, `run()` now selects the first eligible `.Rmd` or `.qmd` file in alphabetical order (thanks, @aronatkins #2459, @M-Colley #2673).
 
-- HTML output formats now use Pandoc's `--wrap=preserve` to preserve line breaks in the HTML source. Pass `pandoc_args = "--wrap=auto"` to restore automatic wrapping (thanks, @eliocamp #2369, @M-Colley #2675).
+- `md_document(variant = "markdown_github")` now signals a deprecation warning, as Pandoc deprecated the `markdown_github` format in favor of `gfm` (which is also more accurate). The variant is still passed through to Pandoc for now and rendering succeeds as before, but please switch to `variant = "gfm"`. Note that under the strict `RMARKDOWN_PANDOC_ERROR_ON_WARNING` mode (see below), rendering with `variant = "markdown_github"` now aborts on Pandoc's own deprecation warning for this format; this is expected, as that mode is designed to surface any Pandoc deprecation.
 
 - When the environment variable `RMARKDOWN_PANDOC_ERROR_ON_WARNING` is set to a truthy value, `pandoc_convert()` (and hence `render()`) aborts the conversion on any Pandoc `[WARNING]` message, e.g. a deprecated command-line argument (#2640).
 
@@ -21,6 +27,8 @@
 - Paged tables now display the dimensions of nested tibbles in list columns (thanks, @cderv #2412, @M-Colley #2676).
 
 - Paged tables (`df_print: paged`) now display runs of spaces in cell values as-is instead of collapsing them to a single space, so a copied cell matches the data; long values still wrap as before (#2645).
+
+- Floating tables of contents now include the jQuery UI stylesheet, so widgets such as resizable Plotly plots retain their controls (thanks, @janlimbeck #2551, @M-Colley #2671).
 
 - `pandoc_convert()` now invisibly returns the Pandoc command after a successful conversion (thanks, @estedeahora #2549, @M-Colley #2656).
 
@@ -35,6 +43,8 @@
 - Empty fenced Divs marked for LaTeX now produce empty environments without aborting Pandoc conversion (thanks, @cderv #2371, @M-Colley #2660).
 
 - Clearing a multiple-selection parameter in the Knit with Parameters dialog now passes `NULL` to the document instead of restoring its YAML default (thanks, @gadenbuie #1674, @M-Colley #2661).
+
+- HTML code-folding buttons support custom Show and Hide labels on individual code blocks. In a knitr chunk, use `attr.source = 'data-fold-show-text="Show model" data-fold-hide-text="Hide model"'`. In a fenced Markdown block, use `{.r data-fold-show-text="Show model" data-fold-hide-text="Hide model"}` after the opening fence (thanks, @zachary-foster #2613, @M-Colley #2677).
 
 - In two-column `ioslides_presentation()` slides, captions stay in the same column as their images (thanks, @lodumont #2611, M-Colley #2662).
 
@@ -233,7 +243,7 @@
 
 - The `tufte_handout()` function inside **rmarkdown** is defunct now. Its codebase was moved to the **tufte** package in 2016, and this function was marked as deprecated in 2021. Please use `tufte::tufte_handout()` instead of `rmarkdown::tufte_handout()`. The latter will be removed eventually from this package.
 
-- `github_document()` gains `math_method = "default"` and defaults to it. No special processing will be done to inline maths in `$` and block maths in `$$` as now [Github supports it](https://github.blog/changelog/2022-05-19-render-mathematical-expressions-in-markdown/) and will render using Mathjax (thanks, @kylebutts, #2361).
+- `github_document()` gains `math_method = "default"` and defaults to it. No special processing will be done to inline maths in `$` and block maths in `$$` as now [Github supports it](https://blog.github.com/changelog/2022-05-19-render-mathematical-expressions-in-markdown/) and will render using Mathjax (thanks, @kylebutts, #2361).
 
 
 # rmarkdown 2.14

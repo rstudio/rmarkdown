@@ -28,6 +28,7 @@
 #'   \item{The file \file{index.Rmd}, if it exists in \code{dir}.}
 #'   \item{The first \code{Rmd} that has \code{runtime: shiny} in its YAML metadata.}
 #'   \item{The file \file{index.html} (or \file{index.htm}), if it exists in \code{dir}.}
+#'   \item{The first remaining R Markdown or Quarto document in alphabetical order.}
 #' }
 #'
 #' Documents with \code{runtime: shiny} render for each Shiny session. To
@@ -41,8 +42,8 @@
 #' named \code{global.R} in \code{dir}; it will be sourced into the global
 #' environment.
 #' @param file Path to the R Markdown document to launch in a web browser.
-#'   Defaults to \code{index.Rmd} in the current working directory, but may be
-#'   \code{NULL} to skip launching a browser.
+#'   Defaults to \file{index.Rmd} in \code{dir} when present, or the default
+#'   document. Set to \code{NULL} to skip launching a browser.
 #' @param dir The directory from which to to read input documents. Defaults to
 #'   the parent directory of \code{file}.
 #' @param default_file The file to serve at the Shiny server's root URL. If
@@ -114,14 +115,23 @@ run <- function(file = "index.Rmd", dir = dirname(file), default_file = NULL,
   }
 
   if (is.null(default_file)) {
-    # no R Markdown default found; how about an HTML?
+    # Preserve the HTML default before falling back to the first document
     indexHtml <- list.files(dir, "(index|ui).html?", ignore.case = TRUE)
-    if (length(indexHtml) > 0) default_file <- indexHtml[1]
+    if (length(indexHtml) > 0) {
+      default_file <- indexHtml[1]
+    } else if (length(allRmds) > 0) {
+      default_file <- allRmds[1]
+    }
   }
 
   # form and test locations
   dir <- normalize_path(dir)
   if (!dir_exists(dir)) stop("The directory '", dir, "' does not exist")
+
+  if (missing(file) && !is.null(default_file)) {
+    index <- file.path(dir, file)
+    file <- if (file.exists(index)) index else file.path(dir, default_file)
+  }
 
   if (!is.null(file)) {
     # compute file path relative to directory (remove common directory prefix
@@ -137,6 +147,8 @@ run <- function(file = "index.Rmd", dir = dirname(file), default_file = NULL,
       if (is.null(resolved) || !file.exists(resolved))
         stop("The file '", file, "' does not exist in the directory '", dir, "'")
     }
+  } else if (is.null(default_file)) {
+    stop("No default document was found in '", dir, "'. Specify file or default_file.")
   }
 
   if (is.null(render_args$envir)) render_args$envir <- parent.frame()
