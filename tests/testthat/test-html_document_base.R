@@ -103,3 +103,40 @@ test_that("YAML header includes are kept with generated and explicit HTML includ
     }
   }
 })
+
+test_that("HTML source wrapping honors explicit Pandoc options", {
+  skip_if_not_pandoc("2.8")
+  skip_if_not_installed("withr")
+
+  first <- "The first line of the paragraph."
+  second <- "The second line of the paragraph."
+  rmd <- local_rmd_file("---", "title: HTML wrapping", "---", "", first, second)
+
+  render_paragraph <- function(pandoc_args, wrap_option) {
+    format <- html_document(
+      self_contained = FALSE, pandoc_args = c("--columns=18", pandoc_args)
+    )
+    expect_identical(grep("^--wrap(=|$)", format$pandoc$args, value = TRUE), wrap_option)
+    html <- paste(.render_and_read(rmd, output_format = format), collapse = "\n")
+    sub("(?s).*?<p>(.*?)</p>.*", "\\1", html, perl = TRUE)
+  }
+
+  preserved <- paste(first, second, sep = "\n")
+  unwrapped <- paste(first, second)
+  expect_identical(render_paragraph(NULL, "--wrap=preserve"), preserved)
+
+  for (mode in c("auto", "preserve", "none")) {
+    for (args in list(paste0("--wrap=", mode), c("--wrap", mode))) {
+      paragraph <- render_paragraph(args, args[[1]])
+      if (mode == "auto") {
+        # Pandoc 2.17 added column-width wrapping to the HTML writer.
+        if (pandoc_available("2.17")) {
+          expect_gt(length(strsplit(paragraph, "\n", fixed = TRUE)[[1]]), 2L)
+        }
+        expect_identical(gsub("\n", " ", paragraph, fixed = TRUE), unwrapped)
+      } else {
+        expect_identical(paragraph, if (mode == "preserve") preserved else unwrapped)
+      }
+    }
+  }
+})

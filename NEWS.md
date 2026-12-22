@@ -1,5 +1,6 @@
 # rmarkdown 2.34
 
+- HTML output formats now use Pandoc's `--wrap=preserve` to preserve line breaks in the HTML source. Pass `pandoc_args = "--wrap=auto"` to restore automatic wrapping (thanks, @eliocamp #2369, @M-Colley #2675).
 
 # rmarkdown 2.33
 
