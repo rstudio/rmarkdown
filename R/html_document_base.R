@@ -31,7 +31,7 @@ html_document_base <- function(theme = NULL,
   if (is.null(dependency_resolver))
     dependency_resolver <- html_dependency_resolver
 
-  args <- "--wrap=preserve"
+  args <- if (!any(grepl("^--wrap(=|$)", pandoc_args))) "--wrap=preserve"
 
   # backward compatibility for math /mathjax argument
   # math is used only when `mathjax = "default"`
