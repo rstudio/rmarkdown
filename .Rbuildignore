@@ -1,7 +1,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^tools/
-^\.travis\.yml$
+^AGENTS\.md$
 ^tests/testthat/site/.*\.html
 ^tests/testthat/site/rsconnect/
 ^tests/testthat/site/_site/
