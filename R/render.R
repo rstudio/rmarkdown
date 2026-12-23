@@ -356,29 +356,38 @@ render <- function(input,
   # remember the name of the original input document (we overwrite 'input' once
   # we've knitted)
   original_input <- normalize_path(input)
+  has_intermediates_dir <- !is.null(intermediates_dir)
 
   # if the input file has shell characters in its name then make a copy that
-  # doesn't have shell characters
+  # doesn't have shell characters (unless knitting with an explicit
+  # intermediates_dir, which knits directly from the original input directory)
   if (grepl(.shell_chars_regex, basename(input))) {
-    # form the name of the file w/o shell characters
-    input_no_shell_chars <- intermediates_loc(
-        file_name_without_shell_chars(basename(input)))
+    if (has_intermediates_dir && requires_knit) {
+      input_base <- file_name_without_shell_chars(basename(input))
+    } else {
+      # form the name of the file w/o shell characters
+      input_no_shell_chars <- intermediates_loc(
+          file_name_without_shell_chars(basename(input)))
 
-    if (file.exists(input_no_shell_chars)) {
-      stop2("The name of the input file cannot contain the special shell ",
-           "characters: ", .shell_chars_regex, " (attempted to copy to a ",
-           "version without those characters '", input_no_shell_chars, "' ",
-           "however that file already exists)")
-    }
-    file.copy(input, input_no_shell_chars, overwrite = TRUE)
-    intermediates <- c(intermediates, input_no_shell_chars)
-    input <- input_no_shell_chars
+      if (file.exists(input_no_shell_chars)) {
+        stop2("The name of the input file cannot contain the special shell ",
+             "characters: ", .shell_chars_regex, " (attempted to copy to a ",
+             "version without those characters '", input_no_shell_chars, "' ",
+             "however that file already exists)")
+      }
+      file.copy(input, input_no_shell_chars, overwrite = TRUE)
+      intermediates <- c(intermediates, input_no_shell_chars)
+      input <- input_no_shell_chars
 
-    # if an intermediates directory wasn't explicit before, make it explicit now
-    if (is.null(intermediates_dir)) {
-      intermediates_dir <-
-        dirname(normalize_path(input_no_shell_chars))
+      # if an intermediates directory wasn't explicit before, make it explicit now
+      if (is.null(intermediates_dir)) {
+        intermediates_dir <-
+          dirname(normalize_path(input_no_shell_chars))
+      }
+      input_base <- basename(input)
     }
+  } else {
+    input_base <- basename(input)
   }
 
   # never use the original input directory as the intermediate directory,
@@ -391,28 +400,37 @@ render <- function(input,
   # force evaluation of knitr root dir before we change directory context
   force(knit_root_dir)
 
-  # execute within the input file's directory
-  oldwd <- setwd(dirname(abs_path(input)))
+  # execute within the input file's directory (when intermediates_dir was
+  # explicitly provided, stay in the original input directory rather than the
+  # intermediate directory where a shell-safe copy was placed; #1415)
+  oldwd <- setwd(dirname(abs_path(if (has_intermediates_dir) original_input else input)))
   on.exit(setwd(oldwd), add = TRUE)
 
   # reset the name of the input file to be relative and generate the name of
   # the intermediate knitted file. The extension can be set as an option mainly for blogdown
   # as `.md~` will be ignored.
-  input <- basename(input)
-  knit_input <- input
+  knit_input <- if (has_intermediates_dir) basename(original_input) else input_base
+  if (!requires_knit && has_intermediates_dir &&
+      grepl(.shell_chars_regex, basename(original_input))) {
+    # Plain markdown without knitting passes `input` directly to pandoc, so
+    # keep the path to the shell-safe copy in intermediates_dir
+    knit_input <- input
+  } else {
+    input <- input_base
+  }
   knit_output <- intermediates_loc(
-    file_with_meta_ext(input, "knit", getOption("rmarkdown.knit.ext", "md"))
+    file_with_meta_ext(input_base, "knit", getOption("rmarkdown.knit.ext", "md"))
   )
   intermediates <- c(intermediates, knit_output)
 
   # track whether this was straight markdown input (to prevent keep_md later)
-  md_input <- identical(tolower(xfun::file_ext(input)), "md")
+  md_input <- identical(tolower(xfun::file_ext(input_base)), "md")
 
   # if this is an R script then spin it first
-  if (identical(tolower(xfun::file_ext(input)), "r")) {
+  if (identical(tolower(xfun::file_ext(input_base)), "r")) {
     # make a copy of the file to spin
-    spin_input <- intermediates_loc(file_with_meta_ext(input, "spin", "R"))
-    file.copy(input, spin_input, overwrite = TRUE)
+    spin_input <- intermediates_loc(file_with_meta_ext(input_base, "spin", "R"))
+    file.copy(knit_input, spin_input, overwrite = TRUE)
     intermediates <- c(intermediates, spin_input)
     # spin it
     spin_rmd <- knitr::spin(spin_input,
@@ -424,7 +442,7 @@ render <- function(input,
     # append default metadata unless the field exists in YAML
     meta1 <- yaml_front_matter(knit_input)
     meta2 <- list(
-      title = input, author = Sys.info()[["user"]],
+      title = input_base, author = Sys.info()[["user"]],
       date = as.character(Sys.Date())
     )
     for (i in names(meta2)) if (!is.null(meta1[[i]])) meta2[[i]] <- NULL
@@ -490,7 +508,7 @@ render <- function(input,
   pandoc_to <- output_format$pandoc$to
 
   # generate outpout file based on input filename
-  output_auto <- pandoc_output_file(input, output_format$pandoc)
+  output_auto <- pandoc_output_file(input_base, output_format$pandoc)
   if (is.null(output_file) || is.na(output_file)) output_file <- output_auto else {
     if (!inherits(output_file, "AsIs") && xfun::file_ext(output_file) == "")
       output_file <- paste(output_file, xfun::file_ext(output_auto), sep = ".")
@@ -672,7 +690,7 @@ render <- function(input,
         "--lua-filter", pkg_file_lua("extract-data-uri.lua")
       )
     }
-    cache_dir <- knitr_cache_dir(input, base_pandoc_to)
+    cache_dir <- knitr_cache_dir(input_base, base_pandoc_to)
     knitr::opts_chunk$set(cache.path = cache_dir)
 
     # strip the trailing slash from cache_dir so that file.exists() and unlink()

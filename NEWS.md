@@ -1,5 +1,7 @@
 # rmarkdown 2.34
 
+- Rendering documents with shell characters (such as spaces) in the filename when `intermediates_dir` is set now keeps the working directory in the original input directory, so `copy_resources = TRUE` (including `runtime: shiny`) copies relative CSS and other resources as expected (#1415).
+
 - HTML output formats now use Pandoc's `--wrap=preserve` to preserve line breaks in the HTML source. Pass `pandoc_args = "--wrap=auto"` to restore automatic wrapping (thanks, @eliocamp #2369, @M-Colley #2675).
 
 # rmarkdown 2.33
