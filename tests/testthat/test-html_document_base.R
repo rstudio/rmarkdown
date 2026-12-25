@@ -140,3 +140,14 @@ test_that("HTML source wrapping honors explicit Pandoc options", {
     }
   }
 })
+
+test_that("resources with non-ASCII names are replaced completely when copied", {
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+  writeLines("x", "caf\u00e9.png")
+  html <- "<img src=\"caf\u00e9.png\" alt=\"A\">"
+
+  out <- copy_html_resources(html, file.path(dir, "lib"), dir)
+
+  expect_identical(enc2utf8(out), "<img src=\"lib/caf\u00e9.png\" alt=\"A\">")
+})

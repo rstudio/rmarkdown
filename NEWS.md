@@ -4,6 +4,10 @@
 
 - `render()` now applies `output_yaml` when `output_format` is `"all"` or a vector of formats, and `all_output_formats()` now reads `output_yaml` files given by an absolute path (thanks, @M-Colley #2683).
 
+- Images with non-ASCII file names are now displayed in `runtime: shiny` documents if they are included by `knitr::include_graphics()` or an `<img>` tag. Previously, a path such as `café.png` was changed to `café.pngg` (thanks, @M-Colley #2682).
+
+- Paged tables (`df_print: paged`) now support matrix columns, such as those from `poly()`, and display one column per matrix column as `print()` does. Previously, such a table and all paged tables after it were missing from the page (thanks, @M-Colley #2681).
+
 # rmarkdown 2.33
 
 - HTML output preserves YAML `header-includes` when rendering with Pandoc header files (thanks, @cderv #2528, @M-Colley #2664).
