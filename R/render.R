@@ -287,7 +287,7 @@ render <- function(input,
 
   # check for "all" output formats
   if (identical(output_format, "all")) {
-    output_format <- enumerate_output_formats(input)
+    output_format <- enumerate_output_formats(input, output_yaml = output_yaml)
     if (is.null(output_format))
       output_format <- "html_document"
   }
@@ -305,6 +305,7 @@ render <- function(input,
                        output_file = output_file[i],
                        output_dir = output_dir,
                        output_options = output_options,
+                       output_yaml = output_yaml,
                        intermediates_dir = intermediates_dir,
                        knit_root_dir = knit_root_dir,
                        runtime = runtime,

@@ -704,10 +704,11 @@ enumerate_output_formats <- function(input, envir, encoding, output_yaml = NULL)
   yaml_front_matter <- parse_yaml_front_matter(input_lines)
 
   # read any output yaml
-  output_yaml <- file.path(
-    dirname(input),
-    c(output_yaml, yaml_front_matter$output_yaml, "_output.yml", "_output.yaml")
+  output_yaml <- c(
+    output_yaml, yaml_front_matter$output_yaml, "_output.yml", "_output.yaml"
   )
+  relative <- xfun::is_rel_path(output_yaml)
+  output_yaml[relative] <- file.path(dirname(input), output_yaml[relative])
   output_yaml <- output_yaml[file.exists(output_yaml)][1L]
   common_output_format_yaml <- if (is.na(output_yaml)) {
     list()
