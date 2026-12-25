@@ -96,6 +96,28 @@ paged_table_option <- function(option, options, default = NULL) {
     knitr::opts_current$get(option)
 }
 
+# one column per matrix column, named as print() does, e.g., m.1 and m.2
+split_matrix_columns <- function(data) {
+  # objects such as Surv() are matrices that are formatted as vectors
+  is_matrix <- vapply(data, function(x) {
+    is.matrix(x) && is.matrix(format(x))
+  }, logical(1))
+  if (!any(is_matrix)) return(data)
+
+  columns <- lapply(seq_along(data), function(i) {
+    if (!is_matrix[[i]]) return(data[i])
+    x <- data[[i]]
+    setNames(
+      lapply(seq_len(ncol(x)), function(j) unname(x[, j])),
+      names(format(data[i]))
+    )
+  })
+  structure(
+    unlist(columns, recursive = FALSE),
+    class = "data.frame", row.names = attr(data, "row.names")
+  )
+}
+
 #' @import methods
 paged_table_html <- function(x, options = NULL) {
   addRowNames = paged_table_option("rownames.print", options)
@@ -113,6 +135,8 @@ paged_table_html <- function(x, options = NULL) {
   data <- as.data.frame(utils::head(x, maxPrint))
 
   data <- if (is.null(data)) as.data.frame(list()) else data
+
+  data <- split_matrix_columns(data)
 
   columnNames <- names(data)
   columnSequence <- seq_len(ncol(data))
