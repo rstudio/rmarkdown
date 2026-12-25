@@ -107,3 +107,14 @@ test_that("pandoc_math_args() build correct CLI flag", {
   }
   expect_error(pandoc_math_args("gladtex", "CDN"), "gladtex does not support")
 })
+
+test_that("pandoc_convert() finds a relative input in another directory", {
+  skip_if_not_pandoc()
+
+  withr::local_dir(withr::local_tempdir())
+  dir.create("sub")
+  writeLines("# A", "sub/input.md")
+
+  pandoc_convert("sub/input.md", to = "html", output = "output.html")
+  expect_true(file.exists("sub/output.html"))
+})
