@@ -2,6 +2,8 @@
 
 - HTML output formats now use Pandoc's `--wrap=preserve` to preserve line breaks in the HTML source. Pass `pandoc_args = "--wrap=auto"` to restore automatic wrapping (thanks, @eliocamp #2369, @M-Colley #2675).
 
+- Images with non-ASCII file names are now displayed in `runtime: shiny` documents if they are included by `knitr::include_graphics()` or an `<img>` tag. Previously, a path such as `café.png` was changed to `café.pngg` (thanks, @M-Colley #2682).
+
 - Paged tables (`df_print: paged`) now support matrix columns, such as those from `poly()`, and display one column per matrix column as `print()` does. Previously, such a table and all paged tables after it were missing from the page (thanks, @M-Colley #2681).
 
 # rmarkdown 2.33

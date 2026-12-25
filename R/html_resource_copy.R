@@ -79,7 +79,7 @@ copy_resources <- function(input_str, lib_dir, output_dir, resource_locator) {
       if (!identical(src, res_src)) {
         res_replacements <<- c(res_replacements, list(list(
           pos = idx,
-          len = nchar(src),
+          len = nchar(src, type = "bytes"),
           text = res_src)))
       }
 
