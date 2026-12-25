@@ -386,3 +386,67 @@ test_that("in-body child options are discovered in a variety of chunk layouts", 
     "a.Rmd"
   )
 })
+
+test_that("resources are copied when input filename has spaces and copy_resources = TRUE (#1415)", {
+  skip_if_not_pandoc()
+  skip_if_not_installed("withr")
+
+  root <- withr::local_tempdir("copy-resources-space")
+  src_dir <- file.path(root, "src")
+  out_dir <- file.path(root, "out")
+  dir.create(file.path(src_dir, "www"), recursive = TRUE)
+  dir.create(out_dir)
+
+  css <- file.path(src_dir, "www", "style.css")
+  xfun::write_utf8(c("h1 {", "  color: red;", "}"), css)
+
+  rmd <- file.path(src_dir, "has space.Rmd")
+  xfun::write_utf8(c(
+    "---",
+    "title: Test",
+    "output:",
+    "  html_document:",
+    "    css: www/style.css",
+    "---",
+    "",
+    "# Heading"
+  ), rmd)
+
+  out <- render(
+    rmd,
+    output_dir = out_dir,
+    intermediates_dir = out_dir,
+    output_options = list(self_contained = FALSE, copy_resources = TRUE),
+    quiet = TRUE
+  )
+
+  copied_css <- file.path(knitr_files_dir(out), "www", "style.css")
+  expect_true(file.exists(copied_css))
+  expect_true(file.exists(css))
+  expect_true(any(grepl(
+    paste0('href="', basename(knitr_files_dir(out)), '/www/style.css"'),
+    xfun::read_utf8(out),
+    fixed = TRUE
+  )))
+
+  # Also verify with separate intermediates_dir, clean = FALSE, and an existing
+  # sanitized file in intermediates_dir (no unused copy or collision)
+  int_dir <- file.path(root, "int")
+  out_dir2 <- file.path(root, "out2")
+  dir.create(int_dir)
+  dir.create(out_dir2)
+  existing_sanitized <- file.path(int_dir, "has-space.Rmd")
+  xfun::write_utf8("unrelated content", existing_sanitized)
+
+  out2 <- render(
+    rmd,
+    output_dir = out_dir2,
+    intermediates_dir = int_dir,
+    output_options = list(self_contained = FALSE, copy_resources = TRUE),
+    clean = FALSE,
+    quiet = TRUE
+  )
+  expect_identical(xfun::read_utf8(existing_sanitized), "unrelated content")
+  expect_true(file.exists(file.path(knitr_files_dir(out2), "www", "style.css")))
+  expect_true(file.exists(css))
+})
