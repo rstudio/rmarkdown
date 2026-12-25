@@ -38,3 +38,19 @@ test_that("Input file is not corrupted", {
   try(render(input, quiet = TRUE))
   expect_equal(readRDS(input), "test")
 })
+
+test_that("output_yaml applies when several formats are rendered", {
+  skip_if_not_pandoc()
+  dir <- withr::local_tempdir()
+  input <- file.path(dir, "input.Rmd")
+  writeLines("# Heading", input)
+  config <- withr::local_tempfile(fileext = ".yml")
+  writeLines(c("md_document: default", "html_fragment:", "  number_sections: true"), config)
+
+  expect_identical(all_output_formats(input, output_yaml = config),
+                   c("md_document", "html_fragment"))
+
+  out <- render(input, "all", output_yaml = config, quiet = TRUE)
+  expect_identical(xfun::file_ext(out), c("md", "html"))
+  expect_match(xfun::file_string(out[2]), "header-section-number", fixed = TRUE)
+})
