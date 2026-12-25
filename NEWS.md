@@ -1,6 +1,6 @@
 # rmarkdown 2.34
 
-- `pandoc_convert()` now accepts relative input paths that contain a directory, such as `pandoc_convert("docs/input.md", to = "html")`. Previously, Pandoc could not find the file because it was run from the directory of the input (thanks, @M-Colley).
+- `pandoc_convert()` now accepts relative input paths that contain a directory, such as `pandoc_convert("docs/input.md", to = "html")`. Previously, Pandoc could not find the file because it was run from the directory of the input (thanks, @goldingn #1268, @M-Colley #2684).
 
 - HTML output formats now use Pandoc's `--wrap=preserve` to preserve line breaks in the HTML source. Pass `pandoc_args = "--wrap=auto"` to restore automatic wrapping (thanks, @eliocamp #2369, @M-Colley #2675).
 
