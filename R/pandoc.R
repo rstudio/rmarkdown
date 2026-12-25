@@ -57,6 +57,8 @@ pandoc_convert <- function(input,
   # execute in specified working directory
   if (is.null(wd)) {
     wd <- base_dir(input)
+    # relative inputs must be given relative to the directory we change to
+    input <- ifelse(xfun::is_rel_path(input), basename(input), input)
   }
 
   oldwd <- setwd(wd)
