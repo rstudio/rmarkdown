@@ -1,6 +1,6 @@
 # rmarkdown 2.34
 
-- `draft()` with `create_dir = TRUE` now removes only an `.Rmd` extension from `file`. Previously, any text after the last dot was removed, so `report.v2` was created as `report/report.Rmd` (thanks, @M-Colley).
+- `draft()` with `create_dir = TRUE` now removes only an `.Rmd` extension from `file`. Previously, any text after the last dot was removed, so `report.v2` was created as `report/report.Rmd` (thanks, @M-Colley #2685).
 
 - HTML output formats now use Pandoc's `--wrap=preserve` to preserve line breaks in the HTML source. Pass `pandoc_args = "--wrap=auto"` to restore automatic wrapping (thanks, @eliocamp #2369, @M-Colley #2675).
 
