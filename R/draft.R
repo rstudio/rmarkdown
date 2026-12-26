@@ -95,7 +95,8 @@ draft <- function(file,
   if (create_dir) {
 
     # remove .Rmd extension if necessary
-    file <- xfun::sans_ext(file)
+    if (identical(tolower(xfun::file_ext(file)), "rmd"))
+      file <- xfun::sans_ext(file)
 
     # create dir (new dir only)
     if (dir_exists(file))
