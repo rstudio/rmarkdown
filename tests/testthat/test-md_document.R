@@ -47,6 +47,18 @@ test_that("md_document() can preserve yaml", {
   expect_snapshot_md("gfm", preserve_yaml = TRUE)
 })
 
+test_that("number_sections keeps the input syntax of R Markdown", {
+  skip_on_cran()
+  skip_if_not_pandoc("2.10.1")
+
+  rmd <- local_rmd_file(c("# A", "", "\\(x^2\\)"))
+  out <- .render_and_read(rmd, output_format = github_document(
+    number_sections = TRUE, html_preview = FALSE
+  ))
+  expect_true("# 1 A" %in% out)
+  expect_true("$x^2$" %in% out)
+})
+
 test_that("md_document() warns about the deprecated markdown_github variant", {
   expect_warning(md_document("markdown_github"), "deprecated by Pandoc")
   expect_warning(md_document("markdown_github+smart"), "deprecated by Pandoc")

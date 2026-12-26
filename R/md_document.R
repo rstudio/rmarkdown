@@ -88,6 +88,7 @@ md_document <- function(variant = "markdown_strict",
       input_lines <- read_utf8(input_file)
       pandoc_convert(
         input_file, to = "markdown", output = input_file,
+        from = from_rmarkdown(extensions = md_extensions),
         options = c(
           "--lua-filter", pkg_file_lua("number-sections.lua"),
           "--metadata", "preprocess_number_sections=true"
