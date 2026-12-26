@@ -1,5 +1,7 @@
 # rmarkdown 2.34
 
+- `md_document()` and `github_document()` with `number_sections = TRUE` now read the input with the same Markdown extensions as without it. Previously, math such as `\(x^2\)` was written as plain text `(x^2)` (thanks, @M-Colley #2686).
+
 - HTML output formats now use Pandoc's `--wrap=preserve` to preserve line breaks in the HTML source. Pass `pandoc_args = "--wrap=auto"` to restore automatic wrapping (thanks, @eliocamp #2369, @M-Colley #2675).
 
 - `render()` now applies `output_yaml` when `output_format` is `"all"` or a vector of formats, and `all_output_formats()` now reads `output_yaml` files given by an absolute path (thanks, @M-Colley #2683).
