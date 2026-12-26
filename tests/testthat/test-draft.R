@@ -59,3 +59,20 @@ test_that("draft() correctly creates a folder from a template", {
   expect_true(file.exists(path))
   expect_match(xfun::read_utf8(path), "github_document", all = FALSE)
 })
+
+test_that("draft(create_dir = TRUE) only removes an .Rmd extension", {
+  dir <- withr::local_tempfile()
+  dir.create(dir)
+  withr::local_dir(dir)
+
+  expect_identical(
+    draft("report.v2", "github_document", "rmarkdown", create_dir = TRUE,
+          edit = FALSE),
+    "report.v2/report.v2.Rmd"
+  )
+  expect_identical(
+    draft("notes.Rmd", "github_document", "rmarkdown", create_dir = TRUE,
+          edit = FALSE),
+    "notes/notes.Rmd"
+  )
+})
