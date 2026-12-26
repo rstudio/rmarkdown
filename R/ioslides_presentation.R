@@ -426,7 +426,7 @@ ioslides_presentation <- function(number_sections = FALSE,
 
     pandoc_convert(input = input_file,
                    to = relative_to(dirname(input_file), lua_writer),
-                   from = from_rmarkdown(fig_caption),
+                   from = from_rmarkdown(fig_caption, md_extensions),
                    output = output_tmpfile,
                    options = args,
                    citeproc = run_citeproc,
