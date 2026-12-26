@@ -10,15 +10,15 @@ name: R-CMD-check-daily-pandoc
 jobs:
   check:
     runs-on: ${{ matrix.config.os }}
-    name: ${{ matrix.config.os }} (R release) [Pandoc devel]
+    name: ${{ matrix.config.os }} (R release) [Pandoc ${{ matrix.config.pandoc }}]
 
     strategy:
       fail-fast: false
       matrix:
         config:
-          - {os: windows-latest}
-          - {os: macOS-latest}
-          - {os: ubuntu-latest}
+          - {os: windows-latest, pandoc: nightly}
+          - {os: macOS-latest,   pandoc: latest}  # setup-pandoc has no nightly for arm64
+          - {os: ubuntu-latest,  pandoc: nightly}
 
     env:
       R_REMOTES_NO_ERRORS_FROM_WARNINGS: true
@@ -42,7 +42,7 @@ jobs:
       - name: install pandoc devel
         uses: r-lib/actions/setup-pandoc@v2
         with:
-          version: nightly
+          pandoc-version: ${{ matrix.config.pandoc }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: r-lib/actions/setup-tinytex@v2
