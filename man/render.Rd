@@ -48,7 +48,9 @@ path in \code{output_file} is resolved from the directory containing
 \code{output_file} is specified but does not have a file extension, an
 extension will be automatically added according to the output format. To
 avoid the automatic file extension, put the \code{output_file} value in
-\code{\link{I}()}, e.g., \code{I('my-output')}.}
+\code{\link{I}()}, e.g., \code{I('my-output')}. During knitting, the
+resolved absolute output file path (before any post-processor runs) is
+available via \code{knitr::opts_knit$get("rmarkdown.output_file")}.}
 
 \item{output_dir}{The output directory for the rendered \code{output_file}.
 A relative path is resolved from the working directory when \code{render()}

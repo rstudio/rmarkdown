@@ -1,5 +1,7 @@
 # rmarkdown 2.34
 
+- During knitting, `render()` now sets `knitr::opts_knit$get("rmarkdown.output_file")` to the resolved absolute output file path before any post-processor runs, alongside `rmarkdown.output_dir` (thanks, @vorpalvorpal, #2648).
+
 - HTML output formats now use Pandoc's `--wrap=preserve` to preserve line breaks in the HTML source. Pass `pandoc_args = "--wrap=auto"` to restore automatic wrapping (thanks, @eliocamp #2369, @M-Colley #2675).
 
 - `render()` now applies `output_yaml` when `output_format` is `"all"` or a vector of formats, and `all_output_formats()` now reads `output_yaml` files given by an absolute path (thanks, @M-Colley #2683).

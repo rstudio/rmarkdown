@@ -175,7 +175,9 @@ NULL
 #' \code{output_file} is specified but does not have a file extension, an
 #' extension will be automatically added according to the output format. To
 #' avoid the automatic file extension, put the \code{output_file} value in
-#' \code{\link{I}()}, e.g., \code{I('my-output')}.
+#' \code{\link{I}()}, e.g., \code{I('my-output')}. During knitting, the
+#' resolved absolute output file path (before any post-processor runs) is
+#' available via \code{knitr::opts_knit$get("rmarkdown.output_file")}.
 #' @param output_dir The output directory for the rendered \code{output_file}.
 #' A relative path is resolved from the working directory when \code{render()}
 #' is called. If supplied, \code{output_dir} replaces the directory component
@@ -627,6 +629,7 @@ render <- function(input,
     if (!grepl('[.]html$', output_file)) knitr::opts_chunk$set(fig.retina = NULL)
 
     # store info about the final output format in opts_knit
+    output_dir_abs <- normalize_path(output_dir)
     knitr::opts_knit$set(
       rmarkdown.pandoc.from = output_format$pandoc$from,
       rmarkdown.pandoc.to = pandoc_to,
@@ -640,7 +643,9 @@ render <- function(input,
       # absolute image paths (e.g. in include_graphics()) to paths relative to
       # the output location rather than the input/working directory
       # (yihui/knitr#2171; see also r-lib/pkgdown#2334)
-      rmarkdown.output_dir = normalize_path(output_dir)
+      rmarkdown.output_dir = output_dir_abs,
+      # path of the final output document before any post-processor runs (#2648)
+      rmarkdown.output_file = file.path(sub("/$", "", output_dir_abs), basename(output_file))
     )
 
     # read root directory from argument (has precedence) or front matter
